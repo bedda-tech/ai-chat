@@ -1,14 +1,14 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { NextResponse } from "next/server";
-import postgres from "postgres";
 import { auth } from "@/app/(auth)/auth";
+import { sharedClient } from "@/lib/db/client";
 import { userTier } from "@/lib/db/schema";
 import { createBillingPortalSession } from "@/lib/stripe";
 import { checkoutDenialResponse } from "@/lib/stripe/checkout-guard";
 
 const connectionString = process.env.POSTGRES_URL!;
-const client = postgres(connectionString);
+const client = sharedClient;
 const db = drizzle(client);
 
 export async function POST(_req: Request) {
