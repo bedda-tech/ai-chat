@@ -42,6 +42,8 @@ export default withSentryConfig(nextConfig, {
   silent: true,
   // Only upload source maps when auth token is present
   authToken: process.env.SENTRY_AUTH_TOKEN,
+  // GlitchTip (Sentry-protocol compatible), e.g. https://errors.bedda.tech
+  sentryUrl: process.env.SENTRY_URL,
   org: process.env.SENTRY_ORG,
   project: process.env.SENTRY_PROJECT,
   // Disable Sentry build-time features when DSN is not configured
