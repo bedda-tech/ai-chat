@@ -39,6 +39,7 @@ export async function middleware(request: NextRequest) {
       "/roadmap",
       "/privacy",
       "/terms",
+      "/refund",
       "/unsubscribed",
     ].includes(pathname)
   ) {
