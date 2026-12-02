@@ -113,6 +113,12 @@ export default function MarketingLayout({
             >
               Terms
             </Link>
+            <Link
+              className="transition-colors hover:text-foreground/80"
+              href="/refund"
+            >
+              Refunds
+            </Link>
           </nav>
         </div>
       </footer>
