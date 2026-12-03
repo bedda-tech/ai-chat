@@ -1,7 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
-import { GUEST_MODE_ENABLED } from "./lib/flags";
+import { GUEST_MODE_ENABLED, STUDIO_ENABLED } from "./lib/flags";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -12,6 +12,16 @@ export async function middleware(request: NextRequest) {
    */
   if (pathname.startsWith("/ping")) {
     return new Response("pong", { status: 200 });
+  }
+
+  // Studio is hidden unless NEXT_PUBLIC_STUDIO_ENABLED=true: 404 before any auth redirect.
+  if (
+    !STUDIO_ENABLED &&
+    (pathname === "/studio" || pathname.startsWith("/studio/"))
+  ) {
+    return NextResponse.rewrite(new URL("/studio-disabled-404", request.url), {
+      status: 404,
+    });
   }
 
   // The no-account trial page only works with guest sessions.
