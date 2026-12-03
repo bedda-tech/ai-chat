@@ -1,5 +1,7 @@
 "use client";
 
+import type { DriveStep } from "driver.js";
+import { STUDIO_ENABLED } from "@/lib/flags";
 import "driver.js/dist/driver.css";
 import { useEffect } from "react";
 
@@ -86,7 +88,9 @@ export function OnboardingTour() {
               align: "start",
             },
           },
-        ],
+        ].filter(
+          (step) => STUDIO_ENABLED || !step.element.includes("studio-link")
+        ) as DriveStep[],
       });
 
       driverObj.drive();
