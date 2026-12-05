@@ -1,8 +1,8 @@
 import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
+import { sharedClient } from "@/lib/db/client";
 import { auditLog } from "@/lib/db/schema";
 
-const client = postgres(process.env.POSTGRES_URL!);
+const client = sharedClient;
 const db = drizzle(client);
 
 export type AuditAction =

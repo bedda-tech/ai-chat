@@ -1,11 +1,11 @@
+import { sharedClient } from "@/lib/db/client";
 import "server-only";
 
 import { and, desc, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
 import { compareSession } from "./schema";
 
-const client = postgres(process.env.POSTGRES_URL!);
+const client = sharedClient;
 const db = drizzle(client);
 
 export async function saveCompareSession({

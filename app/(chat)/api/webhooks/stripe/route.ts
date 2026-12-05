@@ -3,9 +3,9 @@ import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { headers } from "next/headers";
 import { NextResponse } from "next/server";
-import postgres from "postgres";
 import type Stripe from "stripe";
 import { logAuditEvent } from "@/lib/audit";
+import { sharedClient } from "@/lib/db/client";
 import { user, userTier } from "@/lib/db/schema";
 import { updateTeamBilling } from "@/lib/db/team-queries";
 import {
@@ -20,7 +20,7 @@ import { getSubscriptionTier, stripe } from "@/lib/stripe";
 import { type DbTier, TIER_DISPLAY_NAMES } from "@/lib/stripe/config";
 
 const connectionString = process.env.POSTGRES_URL!;
-const client = postgres(connectionString);
+const client = sharedClient;
 const db = drizzle(client);
 
 /**
@@ -229,13 +229,18 @@ async function handleSubscriptionChange(
 
   // An unrecognised price maps to "free". Never let that silently strand a paying
   // customer: if the subscription is live, keep the tier they already had and shout.
-  const isLive = ["active", "trialing", "past_due"].includes(subscription.status);
+  const isLive = ["active", "trialing", "past_due"].includes(
+    subscription.status
+  );
   if (tier === "free" && isLive) {
     const priceId = subscription.items.data[0]?.price.id;
     console.error(
       `[stripe] UNMAPPED PRICE ${priceId} on live subscription ${subscription.id} (user ${userId}); keeping tier "${fromTier}". Add the price to lib/stripe/config.ts.`
     );
-    Sentry.captureMessage(`Stripe price ${priceId} not mapped to a tier`, "error");
+    Sentry.captureMessage(
+      `Stripe price ${priceId} not mapped to a tier`,
+      "error"
+    );
     tier = fromTier;
   }
 
