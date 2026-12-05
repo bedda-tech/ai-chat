@@ -2,7 +2,6 @@
 
 import { Check, Crown, Rocket, Zap } from "lucide-react";
 import Link from "next/link";
-import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -12,8 +11,6 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-
-type BillingPeriod = "monthly" | "annual";
 
 // Paid checkout is closed until a payment processor is live again (Stripe closed the account on
 // 20 Nov 2026). While closed, paid plans send people to the free sign-up with one honest line
@@ -26,19 +23,16 @@ const tiers = [
   {
     name: "Free",
     monthlyPrice: "$0",
-    annualPrice: "$0",
-    annualPerMonth: null,
     period: "",
-    description: "Try all the AI models for free",
+    description: "Try the standard AI models",
     icon: null,
     features: [
       "50 messages per day",
-      "500 messages per month",
       "Standard AI models (Haiku, Flash, GPT-5 Nano, DeepSeek)",
       "Basic text and code artifacts",
       "File uploads (images, documents)",
     ],
-    cta: "Get Started Free",
+    cta: "Get started free",
     href: "/register",
     highlighted: false,
     planKey: null,
@@ -46,25 +40,18 @@ const tiers = [
   {
     name: "Plus",
     monthlyPrice: "$12",
-    annualPrice: "$115.20",
-    annualPerMonth: "$9.60",
     period: "/month",
-    description: "All frontier models. One subscription.",
+    description: "All models, 300 messages a day",
     icon: Zap,
     features: [
       "300 messages per day",
-      "Unlimited monthly messages",
-      "ALL 36+ AI models (Claude Opus, GPT-5, Gemini Pro, Grok 4, etc.)",
+      "All 36+ AI models (Claude, GPT-5, Gemini, Grok, etc.)",
       "Web search with citations",
-      "Code execution (Python & JavaScript sandbox)",
-      "Image & video generation",
-      "Knowledge base & document RAG",
+      "Ask questions about your documents",
       "Cross-conversation memory",
-      "Audio transcription",
       "File uploads (25MB)",
     ],
-    cta: "Start free trial",
-    trialNote: "7 days free, then $12/mo",
+    cta: "Choose Plus",
     href: "/upgrade?plan=plus",
     highlighted: true,
     planKey: "plus",
@@ -72,18 +59,10 @@ const tiers = [
   {
     name: "Pro",
     monthlyPrice: "$25",
-    annualPrice: "$240",
-    annualPerMonth: "$20",
     period: "/month",
     description: "For power users and professionals",
     icon: Crown,
-    features: [
-      "1,500 messages per day",
-      "Unlimited monthly messages",
-      "Everything in Plus",
-      "5× more daily capacity than Plus",
-      "New model integrations added immediately on release",
-    ],
+    features: ["1,500 messages per day", "Everything in Plus"],
     cta: "Start Pro",
     href: "/upgrade?plan=pro",
     highlighted: false,
@@ -92,17 +71,10 @@ const tiers = [
   {
     name: "Max",
     monthlyPrice: "$50",
-    annualPrice: "$480",
-    annualPerMonth: "$40",
     period: "/month",
     description: "Maximum capacity for heavy users",
     icon: Rocket,
-    features: [
-      "5,000 messages per day (effectively unlimited)",
-      "Everything in Pro",
-      "Lowest cost per message of any plan",
-      "Ideal for heavy AI users and small teams",
-    ],
+    features: ["5,000 messages per day", "Everything in Pro"],
     cta: "Start Max",
     href: "/upgrade?plan=max",
     highlighted: false,
@@ -111,58 +83,17 @@ const tiers = [
 ];
 
 export function PricingSection() {
-  const [billing, setBilling] = useState<BillingPeriod>("monthly");
-
   return (
     <>
-      {/* Billing Toggle */}
-      <div className="mx-auto mt-10 flex items-center justify-center gap-3">
-        <span
-          className={`font-medium text-sm ${billing === "monthly" ? "text-foreground" : "text-muted-foreground"}`}
-        >
-          Monthly
-        </span>
-        <button
-          className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-            billing === "annual" ? "bg-primary" : "bg-input"
-          }`}
-          onClick={() =>
-            setBilling(billing === "monthly" ? "annual" : "monthly")
-          }
-          type="button"
-        >
-          <span
-            className={`inline-block h-4 w-4 rounded-full bg-white shadow-sm transition-transform ${
-              billing === "annual" ? "translate-x-6" : "translate-x-1"
-            }`}
-          />
-        </button>
-        <span
-          className={`font-medium text-sm ${billing === "annual" ? "text-foreground" : "text-muted-foreground"}`}
-        >
-          Annual
-        </span>
-        {billing === "annual" && (
-          <span className="rounded-full bg-green-100 px-2 py-0.5 font-semibold text-green-700 text-xs dark:bg-green-900/30 dark:text-green-400">
-            Save 20%
-          </span>
-        )}
-      </div>
-
       {/* Pricing Cards */}
       <div className="mx-auto mt-10 grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-4">
         {tiers.map((tier) => {
-          const displayPrice =
-            billing === "annual" && tier.annualPerMonth
-              ? tier.annualPerMonth
-              : tier.monthlyPrice;
+          const displayPrice = tier.monthlyPrice;
           const isPaid = tier.planKey !== null;
           const checkoutClosed = isPaid && !paidCheckoutOpen;
           let href = tier.href;
           if (checkoutClosed) {
             href = "/register";
-          } else if (isPaid) {
-            href = `${tier.href}${billing === "annual" ? "&billing=annual" : ""}`;
           }
 
           return (
@@ -195,13 +126,6 @@ export function PricingSection() {
                     </span>
                   )}
                 </div>
-                {billing === "annual" &&
-                  tier.annualPrice &&
-                  tier.annualPerMonth && (
-                    <p className="text-muted-foreground text-xs">
-                      Billed {tier.annualPrice}/year
-                    </p>
-                  )}
                 <ul className="space-y-2.5">
                   {tier.features.map((feature) => (
                     <li className="flex items-start space-x-3" key={feature}>
@@ -226,14 +150,6 @@ export function PricingSection() {
                     {checkoutClosedNote}
                   </p>
                 )}
-                {!checkoutClosed &&
-                  "trialNote" in tier &&
-                  tier.trialNote &&
-                  billing === "monthly" && (
-                    <p className="text-center text-muted-foreground text-xs">
-                      {tier.trialNote}
-                    </p>
-                  )}
               </CardFooter>
             </Card>
           );

@@ -97,8 +97,8 @@ export default function MarketingLayout({
       <footer className="border-t py-6 md:py-0">
         <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
           <p className="text-center text-muted-foreground text-sm leading-loose md:text-left">
-            &copy; {new Date().getFullYear()} bedda.ai &mdash; All AI models,
-            one subscription.
+            &copy; {new Date().getFullYear()} bedda.ai &mdash; One assistant,
+            many AI models.
           </p>
           <nav className="flex items-center gap-4 text-muted-foreground text-sm">
             <Link
@@ -118,6 +118,18 @@ export default function MarketingLayout({
               href="/refund"
             >
               Refunds
+            </Link>
+            <Link
+              className="transition-colors hover:text-foreground/80"
+              href="/acceptable-use"
+            >
+              Acceptable use
+            </Link>
+            <Link
+              className="transition-colors hover:text-foreground/80"
+              href="/contact"
+            >
+              Contact
             </Link>
           </nav>
         </div>

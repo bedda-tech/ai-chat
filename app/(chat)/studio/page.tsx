@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ImageStudio } from "@/components/image-studio";
+import { STUDIO_ENABLED } from "@/lib/flags";
 
 export const metadata: Metadata = {
   title: "Image Studio — bedda.ai",
@@ -8,5 +10,8 @@ export const metadata: Metadata = {
 };
 
 export default function StudioPage() {
+  if (!STUDIO_ENABLED) {
+    notFound();
+  }
   return <ImageStudio />;
 }

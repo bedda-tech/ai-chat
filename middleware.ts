@@ -1,6 +1,7 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
+import { GUEST_MODE_ENABLED, STUDIO_ENABLED } from "./lib/flags";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -11,6 +12,21 @@ export async function middleware(request: NextRequest) {
    */
   if (pathname.startsWith("/ping")) {
     return new Response("pong", { status: 200 });
+  }
+
+  // Studio is hidden unless NEXT_PUBLIC_STUDIO_ENABLED=true: 404 before any auth redirect.
+  if (
+    !STUDIO_ENABLED &&
+    (pathname === "/studio" || pathname.startsWith("/studio/"))
+  ) {
+    return NextResponse.rewrite(new URL("/studio-disabled-404", request.url), {
+      status: 404,
+    });
+  }
+
+  // The no-account trial page only works with guest sessions.
+  if (!GUEST_MODE_ENABLED && pathname === "/try") {
+    return NextResponse.redirect(new URL("/register", request.url));
   }
 
   // Routes that bypass auth entirely (webhooks, API keys, public marketing/legal content)
@@ -40,6 +56,8 @@ export async function middleware(request: NextRequest) {
       "/privacy",
       "/terms",
       "/refund",
+      "/acceptable-use",
+      "/contact",
       "/unsubscribed",
     ].includes(pathname)
   ) {
@@ -72,6 +90,10 @@ export async function middleware(request: NextRequest) {
     // since crawlers have no cookies and can't complete the guest session flow.
     if (pathname === "/") {
       return NextResponse.redirect(new URL("/home", request.url));
+    }
+
+    if (!GUEST_MODE_ENABLED) {
+      return NextResponse.redirect(new URL("/login", request.url));
     }
 
     const redirectUrl = encodeURIComponent(request.url);

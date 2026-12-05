@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { VideoStudio } from "@/components/video-studio";
+import { STUDIO_ENABLED } from "@/lib/flags";
 
 export const metadata: Metadata = {
   title: "Video Studio — bedda.ai",
@@ -7,5 +9,8 @@ export const metadata: Metadata = {
 };
 
 export default function VideoStudioPage() {
+  if (!STUDIO_ENABLED) {
+    notFound();
+  }
   return <VideoStudio />;
 }

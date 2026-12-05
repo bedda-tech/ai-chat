@@ -20,6 +20,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
+import { STUDIO_ENABLED } from "@/lib/flags";
 
 export function AppSidebar({
   user,
@@ -167,43 +168,45 @@ export function AppSidebar({
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      data-tour="image-studio-link"
-                      href="/studio"
-                      onClick={() => {
-                        setOpenMobile(false);
-                      }}
-                    >
-                      <svg
-                        fill="none"
-                        height="16"
-                        stroke="currentColor"
-                        strokeWidth={1.75}
-                        viewBox="0 0 24 24"
-                        width="16"
+                {STUDIO_ENABLED && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link
+                        data-tour="image-studio-link"
+                        href="/studio"
+                        onClick={() => {
+                          setOpenMobile(false);
+                        }}
                       >
-                        <path
-                          d="M4 16l4-4 4 4 4-8 4 4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                        <rect
-                          height="18"
-                          rx="2"
-                          ry="2"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          width="20"
-                          x="2"
-                          y="3"
-                        />
-                      </svg>
-                      <span>Image Studio</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                        <svg
+                          fill="none"
+                          height="16"
+                          stroke="currentColor"
+                          strokeWidth={1.75}
+                          viewBox="0 0 24 24"
+                          width="16"
+                        >
+                          <path
+                            d="M4 16l4-4 4 4 4-8 4 4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                          <rect
+                            height="18"
+                            rx="2"
+                            ry="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            width="20"
+                            x="2"
+                            y="3"
+                          />
+                        </svg>
+                        <span>Image Studio</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild>
                     <Link
@@ -231,33 +234,35 @@ export function AppSidebar({
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      data-tour="video-studio-link"
-                      href="/studio/video"
-                      onClick={() => {
-                        setOpenMobile(false);
-                      }}
-                    >
-                      <svg
-                        fill="none"
-                        height="16"
-                        stroke="currentColor"
-                        strokeWidth={1.75}
-                        viewBox="0 0 24 24"
-                        width="16"
+                {STUDIO_ENABLED && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link
+                        data-tour="video-studio-link"
+                        href="/studio/video"
+                        onClick={() => {
+                          setOpenMobile(false);
+                        }}
                       >
-                        <path
-                          d="M15 10l4.553-2.069A1 1 0 0 1 21 8.88v6.24a1 1 0 0 1-1.447.95L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Video Studio</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                        <svg
+                          fill="none"
+                          height="16"
+                          stroke="currentColor"
+                          strokeWidth={1.75}
+                          viewBox="0 0 24 24"
+                          width="16"
+                        >
+                          <path
+                            d="M15 10l4.553-2.069A1 1 0 0 1 21 8.88v6.24a1 1 0 0 1-1.447.95L15 14M3 8a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8z"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>Video Studio</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
                 <SidebarMenuItem>
                   <SidebarMenuButton asChild>
                     <Link

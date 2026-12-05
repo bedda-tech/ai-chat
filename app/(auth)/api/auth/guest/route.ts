@@ -3,6 +3,7 @@ import { getToken } from "next-auth/jwt";
 import { createClient } from "redis";
 import { signIn } from "@/app/(auth)/auth";
 import { isDevelopmentEnvironment } from "@/lib/constants";
+import { GUEST_MODE_ENABLED } from "@/lib/flags";
 
 // Non-browser clients that can't store cookies will loop forever between /
 // and /api/auth/guest because the cookie set by signIn is never sent back.
@@ -70,6 +71,10 @@ function safeRedirectPath(raw: string | null, requestUrl: string): string {
 }
 
 export async function GET(request: Request) {
+  if (!GUEST_MODE_ENABLED) {
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
   const { searchParams } = new URL(request.url);
   const redirectUrl = safeRedirectPath(
     searchParams.get("redirectUrl"),
