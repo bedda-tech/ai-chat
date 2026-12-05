@@ -38,6 +38,7 @@ export async function middleware(request: NextRequest) {
       "/pricing",
       "/roadmap",
       "/privacy",
+      "/help",
       "/terms",
       "/refund",
       "/unsubscribed",
