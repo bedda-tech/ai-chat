@@ -84,6 +84,17 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
+  // Guest mode off: a guest cookie issued before the switch no longer works.
+  if (token && isGuest && !GUEST_MODE_ENABLED) {
+    if (pathname.startsWith("/api/")) {
+      return NextResponse.json(
+        { error: "Sign in to continue." },
+        { status: 401 }
+      );
+    }
+    return NextResponse.redirect(new URL("/login", request.url));
+  }
+
   if (!token) {
     // For the root homepage, send unauthenticated visitors to the marketing homepage.
     // This prevents an infinite guest-auth redirect loop that breaks SEO crawlers,

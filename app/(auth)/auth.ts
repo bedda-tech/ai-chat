@@ -14,6 +14,7 @@ import {
   markEmailVerified,
 } from "@/lib/db/queries";
 import { sendWelcomeEmail } from "@/lib/email/send-welcome-email";
+import { GUEST_MODE_ENABLED } from "@/lib/flags";
 import { authConfig } from "./auth.config";
 
 export type UserType = "guest" | "regular";
@@ -105,6 +106,11 @@ export const {
       id: "guest",
       credentials: {},
       async authorize() {
+        // The guest route checks the flag, but /api/auth/callback/guest reaches
+        // this provider directly, so it has to refuse here too.
+        if (!GUEST_MODE_ENABLED) {
+          return null;
+        }
         const [guestUser] = await createGuestUser();
         return { ...guestUser, type: "guest" };
       },
