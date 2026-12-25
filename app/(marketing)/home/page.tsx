@@ -32,6 +32,11 @@ export const metadata: Metadata = {
       },
     ],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: "bedda.ai — One assistant, the major AI models",
+    images: ["https://bedda.ai/images/og-image.png"],
+  },
   alternates: {
     canonical: "https://bedda.ai",
   },
