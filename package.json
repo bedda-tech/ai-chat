@@ -16,7 +16,7 @@
     "db:check": "drizzle-kit check",
     "db:up": "drizzle-kit up",
     "test": "export PLAYWRIGHT=True && pnpm exec playwright test",
-    "test:unit": "npx tsx lib/ai/cross-provider-context.test.ts"
+    "test:unit": "npx tsx lib/ai/cross-provider-context.test.ts && npx tsx lib/og-images.test.ts"
   },
   "dependencies": {
     "@ai-sdk/cohere": "^3.0.36",
