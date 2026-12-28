@@ -3,7 +3,8 @@
  * Run with: npx tsx lib/ai/tools/render-ui.test.ts
  */
 import assert from "node:assert/strict";
-import { renderUITool } from "./render-ui";
+import { asSchema } from "ai";
+import { renderUISchema, renderUITool, toComponent } from "./render-ui";
 
 let passed = 0;
 let failed = 0;
@@ -20,7 +21,7 @@ async function test(name: string, fn: () => void | Promise<void>) {
   }
 }
 
-const schema = renderUITool.inputSchema;
+const schema = renderUISchema;
 
 async function main() {
   console.log("renderUITool.inputSchema");
@@ -118,6 +119,35 @@ async function main() {
     const result = await (renderUITool.execute as any)(input);
     assert.equal(result.success, true);
     assert.deepEqual(result.component, input);
+  });
+
+  await test("providers see a plain object, not a union", async () => {
+    const json = await asSchema(renderUITool.inputSchema).jsonSchema;
+    assert.equal(json.type, "object");
+    assert.equal(json.anyOf, undefined);
+    assert.equal(json.oneOf, undefined);
+  });
+
+  await test("flat table and comparison calls become valid components", () => {
+    const table = schema.parse(
+      toComponent({
+        type: "table",
+        title: "T",
+        columns: [{ label: "Name" }, { label: "Age" }],
+        rows: [{ values: ["Ada", "36"] }],
+      })
+    );
+    assert.deepEqual(table.type === "table" && table.rows, [
+      { c0: "Ada", c1: "36" },
+    ]);
+    schema.parse(
+      toComponent({
+        type: "comparison",
+        title: "C",
+        columns: [{ label: "A" }, { label: "B" }],
+        rows: [{ feature: "Price", values: ["1", "2"] }],
+      })
+    );
   });
 
   console.log(`\n${passed} passed, ${failed} failed`);

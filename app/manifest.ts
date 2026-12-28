@@ -2,10 +2,10 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "bedda.ai — All AI Models, One Subscription",
+    name: "bedda.ai",
     short_name: "bedda.ai",
     description:
-      "Access Claude, GPT-5, Gemini, Grok, DeepSeek, and 36+ AI models in one app. One subscription does it all.",
+      "One assistant for writing, code and research with Claude, GPT, Gemini, DeepSeek and GLM.",
     id: "/",
     start_url: "/",
     scope: "/",
@@ -66,7 +66,7 @@ export default function manifest(): MetadataRoute.Manifest {
         name: "Knowledge Base",
         short_name: "Knowledge",
         description: "Manage your personal knowledge base",
-        url: "/knowledge",
+        url: "/knowledge-base",
         icons: [
           {
             src: "/images/favicons/android-chrome-192x192.png",
@@ -75,10 +75,10 @@ export default function manifest(): MetadataRoute.Manifest {
         ],
       },
       {
-        name: "Upgrade Plan",
-        short_name: "Upgrade",
-        description: "Upgrade to access more models",
-        url: "/upgrade",
+        name: "Plans",
+        short_name: "Plans",
+        description: "See the plans and prices",
+        url: "/pricing",
         icons: [
           {
             src: "/images/favicons/android-chrome-192x192.png",

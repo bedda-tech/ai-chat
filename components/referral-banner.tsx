@@ -46,10 +46,8 @@ export function ReferralBanner() {
   return (
     <div className="mx-auto mb-2 flex w-full max-w-4xl items-center gap-3 rounded-lg border border-border bg-muted/60 px-3 py-2 text-sm">
       <span className="min-w-0 flex-1 text-muted-foreground">
-        <span className="font-medium text-foreground">Know someone?</span> Refer
-        a friend — they get a{" "}
-        <span className="font-medium">14-day free trial</span> (double the
-        standard).
+        <span className="font-medium text-foreground">Know someone?</span> Share
+        your link with a friend.
       </span>
       <button
         className="shrink-0 rounded-md bg-primary px-3 py-1 font-medium text-primary-foreground text-xs hover:bg-primary/90"

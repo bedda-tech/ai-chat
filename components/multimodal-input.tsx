@@ -31,6 +31,7 @@ import {
 } from "@/lib/ai/model-tools";
 import { chatModels } from "@/lib/ai/models";
 import { myProvider } from "@/lib/ai/providers";
+import { VOICE_AND_CODE_ENABLED, WEB_SEARCH_ENABLED } from "@/lib/flags";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import type { AppUsage } from "@/lib/usage";
 import { cn } from "@/lib/utils";
@@ -185,7 +186,7 @@ function PureMultimodalInput({
       },
       {
         body: {
-          agentMode: agentMode || undefined,
+          agentMode: (WEB_SEARCH_ENABLED && agentMode) || undefined,
           webSearchEnabled: webSearchEnabled || undefined,
         },
       }
@@ -356,10 +357,12 @@ function PureMultimodalInput({
               selectedModelId={selectedModelId}
               status={status}
             />
-            <VoiceRecorderButton
-              disabled={status !== "ready"}
-              setInput={setInput}
-            />
+            {VOICE_AND_CODE_ENABLED && (
+              <VoiceRecorderButton
+                disabled={status !== "ready"}
+                setInput={setInput}
+              />
+            )}
             <ModelSelectorCompact
               onModelChange={onModelChange}
               selectedModelId={selectedModelId}
@@ -368,16 +371,20 @@ function PureMultimodalInput({
               chatId={chatId}
               selectedVisibilityType={_selectedVisibilityType}
             />
-            <WebSearchButton
-              setWebSearchEnabled={setWebSearchEnabled}
-              status={status}
-              webSearchEnabled={webSearchEnabled}
-            />
-            <AgentModeButton
-              agentMode={agentMode}
-              setAgentMode={setAgentMode}
-              status={status}
-            />
+            {WEB_SEARCH_ENABLED && (
+              <WebSearchButton
+                setWebSearchEnabled={setWebSearchEnabled}
+                status={status}
+                webSearchEnabled={webSearchEnabled}
+              />
+            )}
+            {WEB_SEARCH_ENABLED && (
+              <AgentModeButton
+                agentMode={agentMode}
+                setAgentMode={setAgentMode}
+                status={status}
+              />
+            )}
             <CanvasModeButton chatId={chatId} status={status} />
             <PromptLibraryModal
               onSelect={(prompt, modelId) => {

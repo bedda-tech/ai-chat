@@ -30,18 +30,15 @@ function PureSuggestedActions({
   const suggestedActions: SuggestionConfig[] = [
     {
       icon: Palette,
-      text: "Generate an image of a Corallium rubrum coral from the reefs of Sciacca, Sicily",
-      modelId: "google-gemini-2.5-flash-image-preview",
+      text: "Draft a polite email asking a supplier for a quote",
     },
     {
       icon: Code,
       text: "Write a React component with TypeScript for a todo list",
-      modelId: "xai-grok-code-fast-1",
     },
     {
       icon: Lightbulb,
-      text: "Explain quantum computing using deep reasoning",
-      modelId: "anthropic-claude-sonnet-4.5",
+      text: "Explain quantum computing in simple terms",
     },
     {
       icon: CloudSun,

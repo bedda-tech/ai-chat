@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Button } from "@/components/ui/button";
+import { COMPANY } from "@/lib/site";
 
 export default function MarketingLayout({
   children,
@@ -39,45 +40,9 @@ export default function MarketingLayout({
               </Link>
               <Link
                 className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/models"
+                href="/contact"
               >
-                Models
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/blog"
-              >
-                Blog
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/compare/bedda-vs-chatgpt"
-              >
-                Compare
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/for/developers"
-              >
-                Use Cases
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/teams"
-              >
-                Teams
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/developers"
-              >
-                API
-              </Link>
-              <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
-                href="/roadmap"
-              >
-                Roadmap
+                Contact
               </Link>
             </nav>
           </div>
@@ -95,12 +60,14 @@ export default function MarketingLayout({
       </header>
       <main className="flex-1">{children}</main>
       <footer className="border-t py-6 md:py-0">
-        <div className="container flex flex-col items-center justify-between gap-4 md:h-24 md:flex-row">
+        <div className="container flex flex-col items-center justify-between gap-4 md:min-h-24 md:flex-row md:py-4">
           <p className="text-center text-muted-foreground text-sm leading-loose md:text-left">
-            &copy; {new Date().getFullYear()} bedda.ai &mdash; One assistant,
-            many AI models.
+            &copy; {new Date().getFullYear()} bedda.ai, a product of{" "}
+            {COMPANY.name}
+            <br />
+            {COMPANY.address}
           </p>
-          <nav className="flex items-center gap-4 text-muted-foreground text-sm">
+          <nav className="flex flex-wrap items-center justify-center gap-4 text-muted-foreground text-sm">
             <Link
               className="transition-colors hover:text-foreground/80"
               href="/privacy"

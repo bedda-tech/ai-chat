@@ -115,7 +115,7 @@ export function SidebarUpgradeCTA() {
           size="sm"
         >
           <Link
-            href="/upgrade?plan=plus"
+            href="/pricing"
             onClick={() =>
               track("upgrade_cta_clicked", {
                 source: "sidebar_urgent",
@@ -123,7 +123,7 @@ export function SidebarUpgradeCTA() {
               })
             }
           >
-            Start free trial — 7 days free
+            See plans
           </Link>
         </Button>
       </div>
@@ -149,11 +149,11 @@ export function SidebarUpgradeCTA() {
           <Progress className="h-1.5" value={Math.max(dailyPct, monthlyPct)} />
         </div>
         <p className="mb-2 text-muted-foreground text-xs leading-relaxed">
-          Unlock unlimited messages and all 36+ AI models. First 7 days free.
+          Plus has 300 messages a day and every model, for $12 a month.
         </p>
         <Button asChild className="h-7 w-full text-xs" size="sm">
           <Link
-            href="/upgrade?plan=plus"
+            href="/pricing"
             onClick={() =>
               track("upgrade_cta_clicked", {
                 source: "sidebar_warning",
@@ -161,7 +161,7 @@ export function SidebarUpgradeCTA() {
               })
             }
           >
-            Start free trial
+            See plans
           </Link>
         </Button>
       </div>
@@ -172,15 +172,15 @@ export function SidebarUpgradeCTA() {
     <div className="mx-2 mb-2 rounded-lg border border-border bg-muted/50 p-3">
       <div className="mb-2 flex items-center gap-1.5">
         <Zap className="h-3.5 w-3.5 text-yellow-500" />
-        <span className="font-semibold text-xs">7 days free</span>
+        <span className="font-semibold text-xs">Free plan</span>
       </div>
       <p className="mb-3 text-muted-foreground text-xs leading-relaxed">
-        Try Claude Opus, GPT-5, Gemini Pro, and 36+ models free for 7 days. Then
-        just $12/mo.
+        50 messages a day with the standard models. Paid plans add more messages
+        and every model.
       </p>
       <Button asChild className="h-7 w-full text-xs" size="sm">
         <Link
-          href="/upgrade?plan=plus"
+          href="/pricing"
           onClick={() =>
             track("upgrade_cta_clicked", {
               source: "sidebar_default",
@@ -188,7 +188,7 @@ export function SidebarUpgradeCTA() {
             })
           }
         >
-          Start free trial
+          See plans
         </Link>
       </Button>
     </div>

@@ -2,6 +2,7 @@
 
 import { signIn } from "next-auth/react";
 import { useState } from "react";
+import { SOCIAL_LOGIN_ENABLED } from "@/lib/flags";
 import { Button } from "./ui/button";
 
 function GoogleIcon() {
@@ -65,6 +66,10 @@ export function SocialLoginButtons({
       setLoadingProvider(null);
     }
   };
+
+  if (!SOCIAL_LOGIN_ENABLED) {
+    return null;
+  }
 
   return (
     <div className="flex flex-col gap-2 px-4 sm:px-16">

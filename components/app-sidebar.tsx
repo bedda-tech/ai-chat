@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { User } from "next-auth";
-import { RocketIcon } from "@/components/icons";
 import { SidebarHistory } from "@/components/sidebar-history";
 import { SidebarUpgradeCTA } from "@/components/sidebar-upgrade-cta";
 import { SidebarUserNav } from "@/components/sidebar-user-nav";
@@ -20,7 +19,7 @@ import {
   SidebarMenuItem,
   useSidebar,
 } from "@/components/ui/sidebar";
-import { STUDIO_ENABLED } from "@/lib/flags";
+import { CONNECTORS_ENABLED, STUDIO_ENABLED } from "@/lib/flags";
 
 export function AppSidebar({
   user,
@@ -116,58 +115,62 @@ export function AppSidebar({
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      href="/drive"
-                      onClick={() => {
-                        setOpenMobile(false);
-                      }}
-                    >
-                      <svg
-                        fill="none"
-                        height="16"
-                        stroke="currentColor"
-                        strokeWidth={1.75}
-                        viewBox="0 0 24 24"
-                        width="16"
+                {CONNECTORS_ENABLED && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link
+                        href="/drive"
+                        onClick={() => {
+                          setOpenMobile(false);
+                        }}
                       >
-                        <path
-                          d="M3 7a2 2 0 0 1 2-2h9.586a1 1 0 0 1 .707.293l3.414 3.414A1 1 0 0 1 19 9.414V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Google Drive</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      href="/notion"
-                      onClick={() => {
-                        setOpenMobile(false);
-                      }}
-                    >
-                      <svg
-                        fill="none"
-                        height="16"
-                        stroke="currentColor"
-                        strokeWidth={1.75}
-                        viewBox="0 0 24 24"
-                        width="16"
+                        <svg
+                          fill="none"
+                          height="16"
+                          stroke="currentColor"
+                          strokeWidth={1.75}
+                          viewBox="0 0 24 24"
+                          width="16"
+                        >
+                          <path
+                            d="M3 7a2 2 0 0 1 2-2h9.586a1 1 0 0 1 .707.293l3.414 3.414A1 1 0 0 1 19 9.414V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>Google Drive</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
+                {CONNECTORS_ENABLED && (
+                  <SidebarMenuItem>
+                    <SidebarMenuButton asChild>
+                      <Link
+                        href="/notion"
+                        onClick={() => {
+                          setOpenMobile(false);
+                        }}
                       >
-                        <path
-                          d="M4 4h16v16H4V4zm4 4v8m4-8v8m0-8h4a2 2 0 0 1 0 4h-4"
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                        />
-                      </svg>
-                      <span>Notion</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
+                        <svg
+                          fill="none"
+                          height="16"
+                          stroke="currentColor"
+                          strokeWidth={1.75}
+                          viewBox="0 0 24 24"
+                          width="16"
+                        >
+                          <path
+                            d="M4 4h16v16H4V4zm4 4v8m4-8v8m0-8h4a2 2 0 0 1 0 4h-4"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                        <span>Notion</span>
+                      </Link>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                )}
                 {STUDIO_ENABLED && (
                   <SidebarMenuItem>
                     <SidebarMenuButton asChild>
@@ -286,19 +289,6 @@ export function AppSidebar({
                         />
                       </svg>
                       <span>Plugins</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-                <SidebarMenuItem>
-                  <SidebarMenuButton asChild>
-                    <Link
-                      href="/roadmap"
-                      onClick={() => {
-                        setOpenMobile(false);
-                      }}
-                    >
-                      <RocketIcon />
-                      <span>Roadmap</span>
                     </Link>
                   </SidebarMenuButton>
                 </SidebarMenuItem>

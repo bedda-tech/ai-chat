@@ -10,6 +10,7 @@ import { SocialLoginButtons } from "@/components/social-login-buttons";
 import { SsoLoginButton } from "@/components/sso-login-button";
 import { SubmitButton } from "@/components/submit-button";
 import { toast } from "@/components/toast";
+import { SOCIAL_LOGIN_ENABLED } from "@/lib/flags";
 import { type LoginActionState, login } from "../actions";
 
 export default function Page() {
@@ -36,8 +37,9 @@ export default function Page() {
     } else if (state.status === "oauth_account") {
       toast({
         type: "error",
-        description:
-          "This account uses Google or GitHub sign-in. Please use the buttons below.",
+        description: SOCIAL_LOGIN_ENABLED
+          ? "This account uses Google or GitHub sign-in. Please use the buttons below."
+          : "This account was created with Google or GitHub. Use Forgot password to set a password.",
       });
     } else if (state.status === "invalid_data") {
       toast({
@@ -88,9 +90,11 @@ export default function Page() {
           </p>
         </AuthForm>
         <SocialLoginButtons />
-        <div className="px-4 pb-4 sm:px-16">
-          <SsoLoginButton />
-        </div>
+        {SOCIAL_LOGIN_ENABLED && (
+          <div className="px-4 pb-4 sm:px-16">
+            <SsoLoginButton />
+          </div>
+        )}
       </div>
     </div>
   );

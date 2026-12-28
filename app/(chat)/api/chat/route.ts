@@ -81,6 +81,12 @@ import {
 import { getOrgModelPolicyForUser } from "@/lib/db/team-queries";
 import { ChatSDKError } from "@/lib/errors";
 import {
+  CONNECTORS_ENABLED,
+  STUDIO_ENABLED,
+  VOICE_AND_CODE_ENABLED,
+  WEB_SEARCH_ENABLED,
+} from "@/lib/flags";
+import {
   createRateLimitResponse,
   rateLimitMiddleware,
 } from "@/lib/middleware/rate-limit";
@@ -390,23 +396,25 @@ export async function POST(request: Request) {
 
     const allTools = [
       "getWeather",
-      ...(webSearchEnabled !== false ? ["webSearch"] : []),
+      ...(WEB_SEARCH_ENABLED && webSearchEnabled !== false
+        ? ["webSearch"]
+        : []),
       "createDocument",
       "updateDocument",
       "requestSuggestions",
       "analyzeData",
       "generateStructuredData",
-      "transcribeAudio",
       "generateTextEmbeddings",
       "compareTextSimilarity",
-      "executeCode",
       "queryKnowledgeBase",
-      "googleDrive",
-      "notion",
-      "generateSpeech",
       "generateChart",
       "saveMemory",
       "renderUI",
+      ...(CONNECTORS_ENABLED ? ["googleDrive", "notion"] : []),
+      ...(VOICE_AND_CODE_ENABLED
+        ? ["transcribeAudio", "generateSpeech", "executeCode"]
+        : []),
+      ...(STUDIO_ENABLED ? ["generateImage"] : []),
     ];
 
     // Check model capabilities from static config (handles internal model IDs)
@@ -419,7 +427,7 @@ export async function POST(request: Request) {
       isGemini25FlashImage ||
       !selectedModelCapabilities.supportsToolCalling
         ? []
-        : [...allTools, "generateImage"];
+        : allTools;
 
     // Load plugin tools for authenticated users with tool-capable models
     const pluginToolMap: Record<string, any> = {};
@@ -773,6 +781,10 @@ export async function POST(request: Request) {
         dataStream.merge(
           result.toUIMessageStream({
             sendReasoning: true,
+            onError: (error) => {
+              console.error("[chat] model error:", selectedChatModel, error);
+              return "The model could not answer. Please try again, or pick another model.";
+            },
           })
         );
       },

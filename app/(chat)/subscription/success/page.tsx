@@ -129,7 +129,7 @@ export default async function SubscriptionSuccessPage({
           </CardTitle>
           <CardDescription>
             {isTrial
-              ? "Your 7-day free trial is active"
+              ? "Your trial is active"
               : `Your ${planName} subscription is active`}
           </CardDescription>
         </CardHeader>
@@ -141,8 +141,8 @@ export default async function SubscriptionSuccessPage({
             </div>
           ) : null}
           <p className="text-sm">
-            Your account is now upgraded. You have access to all 36+ AI models
-            and everything included in {planName}.
+            Your account is now upgraded. You have access to every model in the
+            app and everything included in {planName}.
           </p>
           <p className="text-muted-foreground text-sm">
             Check your email for a confirmation with everything that&apos;s now

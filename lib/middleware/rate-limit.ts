@@ -75,9 +75,7 @@ export async function rateLimitMiddleware(
         tier,
         error: "Monthly limit exceeded",
         message: `You've reached your monthly limit of ${limits.messagesPerMonth} messages.${
-          tier === "free"
-            ? " Upgrade to Plus for unlimited monthly messages!"
-            : " Please upgrade to a higher tier for more capacity."
+          tier === "free" ? " It refills at the start of next month." : ""
         }`,
         upgrade: true,
         upgradeUrl: "/pricing",

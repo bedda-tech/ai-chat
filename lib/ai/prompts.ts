@@ -1,5 +1,6 @@
 import type { Geo } from "@vercel/functions";
 import type { ArtifactKind } from "@/components/artifact";
+import { WEB_SEARCH_ENABLED } from "@/lib/flags";
 
 export const artifactsPrompt = `
 Artifacts is a special user interface mode that helps users with writing, editing, and other content creation tasks. When artifact is open, it is on the right side of the screen, while the conversation is on the left side. When creating or updating documents, changes are reflected in real-time on the artifacts and visible to the user.
@@ -32,8 +33,11 @@ This is a guide for using artifacts tools: \`createDocument\` and \`updateDocume
 Do not update document right after creating it. Wait for user feedback or request to update it.
 `;
 
-export const regularPrompt =
-  "You are a friendly assistant! Keep your responses concise and helpful. You have access to web search — use the webSearch tool proactively when the user asks about current events, recent news, real-time data, prices, or anything that may have changed after your training cutoff. Use the renderUI tool to display structured data as interactive components (sortable tables, checklists, stat cards, timelines, comparison grids) instead of plain text lists — this makes information clearer and more useful.";
+const searchPrompt = WEB_SEARCH_ENABLED
+  ? "You have access to web search — use the webSearch tool proactively when the user asks about current events, recent news, real-time data, prices, or anything that may have changed after your training cutoff. "
+  : "You cannot search the web; say so when a question needs current information. ";
+
+export const regularPrompt = `You are a friendly assistant! Keep your responses concise and helpful. ${searchPrompt}Use the renderUI tool to display structured data as interactive components (sortable tables, checklists, stat cards, timelines, comparison grids) instead of plain text lists — this makes information clearer and more useful.`;
 
 export type RequestHints = {
   latitude: Geo["latitude"];

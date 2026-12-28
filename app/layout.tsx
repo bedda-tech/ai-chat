@@ -12,9 +12,9 @@ import { PostHogProvider } from "@/components/posthog-provider";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://bedda.ai"),
-  title: "bedda.ai — All AI Models, One Subscription",
+  title: "bedda.ai — One assistant, the major AI models",
   description:
-    "Access Claude, GPT-5, Gemini, Grok, DeepSeek, and 36+ more AI models for $12/month. Why pay for multiple AI subscriptions when one does it all?",
+    "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Free plan, paid plans from $12 a month with daily message caps.",
   icons: {
     icon: [
       {
@@ -115,7 +115,7 @@ export default function RootLayout({
               operatingSystem: "Web",
               url: "https://bedda.ai",
               description:
-                "Access Claude, GPT-5, Gemini, Grok, DeepSeek and 36+ AI models with one subscription.",
+                "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Free plan, paid plans from $12 a month with daily message caps.",
               offers: [
                 {
                   "@type": "Offer",

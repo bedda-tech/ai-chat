@@ -91,7 +91,7 @@ export function Chat({
   }>({
     title: "Daily limit reached",
     description:
-      "You've used all your free messages for today. Upgrade to Plus for 300 messages/day, or Pro for 1,500/day — all 36+ AI models included.",
+      "You've used all your free messages for today. Your allowance refills within 24 hours.",
   });
   const [currentModelId, setCurrentModelId] = useState(initialChatModel);
   const currentModelIdRef = useRef(currentModelId);
@@ -180,14 +180,15 @@ export function Chat({
               title: "Premium model",
               description:
                 (error.cause as string) ||
-                "This model requires a Plus plan. Try Plus free for 7 days to access all 36+ AI models, then $12/mo.",
+                "This model is part of the paid plans. Pick one of the standard models to continue for free.",
             });
           } else {
             // rate_limit or other upgrade-required errors
             setUpgradeDialogContent({
               title: "Daily limit reached",
               description:
-                "You've used all your free messages for today. Try Plus free for 7 days — 300 messages/day and all 36+ AI models. Then $12/mo.",
+                (error.cause as string) ||
+                "You've used all your free messages for today. Your allowance refills within 24 hours.",
             });
           }
           track("upgrade_modal_shown", {
@@ -340,12 +341,11 @@ export function Chat({
             dailyUsage.pct >= 0.8 && (
               <div className="mx-auto mb-2 flex max-w-4xl items-center justify-between gap-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-sm dark:border-amber-800 dark:bg-amber-950/30">
                 <span className="text-amber-800 dark:text-amber-200">
-                  {dailyUsage.used}/{dailyUsage.limit} daily messages used —
-                  upgrade to keep going
+                  {dailyUsage.used}/{dailyUsage.limit} daily messages used
                 </span>
                 <Link
                   className="shrink-0 rounded-md bg-primary px-3 py-1 font-medium text-primary-foreground text-xs hover:bg-primary/90"
-                  href="/upgrade?plan=plus"
+                  href="/pricing"
                   onClick={() =>
                     track("upgrade_cta_clicked", {
                       source: "near_limit_nudge",
@@ -353,7 +353,7 @@ export function Chat({
                     })
                   }
                 >
-                  Upgrade — 7-day free trial
+                  See plans
                 </Link>
               </div>
             )}
@@ -406,26 +406,13 @@ export function Chat({
       >
         <AlertDialogContent>
           <AlertDialogHeader>
-            <AlertDialogTitle>Activate AI Gateway</AlertDialogTitle>
+            <AlertDialogTitle>Models unavailable</AlertDialogTitle>
             <AlertDialogDescription>
-              This application requires{" "}
-              {process.env.NODE_ENV === "production" ? "the owner" : "you"} to
-              activate Vercel AI Gateway.
+              The models are not reachable right now. Please try again later.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={() => {
-                window.open(
-                  "https://vercel.com/d?to=%2F%5Bteam%5D%2F%7E%2Fai%3Fmodal%3Dadd-credit-card",
-                  "_blank"
-                );
-                window.location.href = "/";
-              }}
-            >
-              Activate
-            </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
@@ -439,10 +426,10 @@ export function Chat({
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
-            <AlertDialogCancel>Maybe later</AlertDialogCancel>
+            <AlertDialogCancel>Close</AlertDialogCancel>
             <AlertDialogAction asChild>
               <Link
-                href="/upgrade?plan=plus"
+                href="/pricing"
                 onClick={() =>
                   track("upgrade_cta_clicked", {
                     source: "upgrade_dialog",
@@ -450,7 +437,7 @@ export function Chat({
                   })
                 }
               >
-                Start 7-day free trial
+                See plans
               </Link>
             </AlertDialogAction>
           </AlertDialogFooter>

@@ -37,7 +37,7 @@ export async function sendVerificationEmail(
   userId: string
 ): Promise<void> {
   const resend = new Resend(process.env.RESEND_API_KEY);
-  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.bedda.tech";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://www.bedda.ai";
   const expiresAt = Date.now() + VERIFY_TTL_MS;
   const token = sign(userId, expiresAt);
   const link = `${appUrl}/api/verify-email?uid=${userId}&exp=${expiresAt}&token=${token}`;
@@ -45,19 +45,19 @@ export async function sendVerificationEmail(
   await resend.emails.send({
     from: process.env.RESEND_FROM_EMAIL ?? "Bedda <onboarding@resend.dev>",
     to: email,
-    subject: "Confirm your email for Bedda",
+    subject: "Confirm your email for bedda.ai",
     html: `
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
         <h2 style="margin-bottom: 16px;">Confirm your email</h2>
         <p style="color: #555; margin-bottom: 24px;">
-          Confirm this address to finish setting up your Bedda account and to
+          Confirm this address to finish setting up your bedda.ai account and to
           subscribe to a paid plan. This link expires in 24 hours.
         </p>
         <a href="${link}" style="display: inline-block; background: #000; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">
           Confirm email
         </a>
         <p style="color: #888; font-size: 13px; margin-top: 24px;">
-          If you did not create a Bedda account, you can ignore this email.
+          If you did not create a bedda.ai account, you can ignore this email.
         </p>
         <p style="color: #aaa; font-size: 12px; margin-top: 8px;">
           Or copy this link: ${link}

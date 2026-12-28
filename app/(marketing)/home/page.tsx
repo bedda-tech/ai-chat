@@ -5,7 +5,6 @@ import {
   Database,
   FileUp,
   GitCompare,
-  Search,
   Shield,
   Zap,
 } from "lucide-react";
@@ -17,11 +16,11 @@ import { GUEST_MODE_ENABLED } from "@/lib/flags";
 export const metadata: Metadata = {
   title: "bedda.ai — One assistant, the major AI models",
   description:
-    "Write, code and research with Claude, GPT, Gemini, Grok, Mistral and DeepSeek in one chat. Switch models in the middle of a conversation.",
+    "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Switch models in the middle of a conversation.",
   openGraph: {
     title: "bedda.ai — One assistant, the major AI models",
     description:
-      "Write, code and research with Claude, GPT, Gemini, Grok, Mistral and DeepSeek in one chat.",
+      "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat.",
     url: "https://bedda.ai",
     images: [
       {
@@ -43,13 +42,11 @@ export const metadata: Metadata = {
 };
 
 const models = [
-  { name: "Claude", provider: "Anthropic", tag: "Best for writing" },
-  { name: "GPT-5", provider: "OpenAI", tag: "Best for coding" },
-  { name: "Gemini", provider: "Google", tag: "Best for research" },
-  { name: "Grok", provider: "xAI", tag: "Best for current events" },
-  { name: "Mistral", provider: "Mistral AI", tag: "Fast & efficient" },
-  { name: "DeepSeek", provider: "DeepSeek", tag: "Deep reasoning" },
-  { name: "Llama", provider: "Meta", tag: "Open source" },
+  { name: "Claude", provider: "Anthropic", tag: "Writing and code" },
+  { name: "GPT", provider: "OpenAI", tag: "General use" },
+  { name: "Gemini", provider: "Google", tag: "Long documents" },
+  { name: "DeepSeek", provider: "DeepSeek", tag: "Reasoning" },
+  { name: "GLM", provider: "Z.ai", tag: "Open weights" },
 ];
 
 const features = [
@@ -60,14 +57,10 @@ const features = [
       "Switch models in the middle of a conversation, or compare responses side by side.",
   },
   {
-    icon: Search,
-    title: "Web search with sources",
-    description: "Search the web and get answers with the sources cited.",
-  },
-  {
     icon: Database,
     title: "Ask about your documents",
-    description: "Upload documents and ask questions about them.",
+    description:
+      "Upload documents and ask questions about them. On the paid plans.",
   },
   {
     icon: Brain,
@@ -93,8 +86,8 @@ export default function HomePage() {
             the major AI models.
           </h1>
           <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Write, code and research with Claude, GPT, Gemini, Grok, Mistral and
-            DeepSeek in one chat. Switch models in the middle of a conversation.
+            Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM
+            in one chat. Switch models in the middle of a conversation.
           </p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button asChild className="h-12 px-8 text-base" size="lg">
@@ -134,8 +127,8 @@ export default function HomePage() {
               bedda.ai is a productivity assistant made by BeddaTech, LLC
               (Arizona, USA). It calls the models through Vercel AI Gateway, a
               paid commercial API service, under the providers&apos; terms. We
-              do not resell API keys or credits. Every account has a confirmed
-              email and a daily message cap.
+              do not sell API keys, API access or credits. Every account has a
+              daily message cap.
             </p>
             <h2 className="pt-4 font-bold text-2xl">What it is not</h2>
             <p className="text-muted-foreground leading-relaxed">
@@ -162,7 +155,7 @@ export default function HomePage() {
             Switch models anytime and compare responses.
           </p>
         </div>
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-4">
+        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-5">
           {models.map((model) => (
             <div
               className="rounded-lg border bg-card p-4 text-center transition-colors hover:border-primary/50"
@@ -188,7 +181,7 @@ export default function HomePage() {
             Only what works today.
           </p>
         </div>
-        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
           {features.map((feature) => (
             <div className="rounded-lg border bg-card p-6" key={feature.title}>
               <feature.icon className="mb-4 h-8 w-8 text-primary" />
@@ -227,20 +220,10 @@ export default function HomePage() {
               <Zap className="h-6 w-6 text-primary" />
               <div className="font-medium">Daily message caps</div>
               <div className="text-muted-foreground text-sm">
-                Free: 50 a day. Plus 300, Pro 1,500, Max 5,000.
+                Free 50 (500 a month), Plus 300, Pro 1,500, Max 5,000.
               </div>
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* Workspace */}
-      <section className="border-t">
-        <div className="container py-12 text-center">
-          <p className="text-muted-foreground">
-            Coming soon: bedda.ai Workspace, a shared space for teams and AI
-            agents.
-          </p>
         </div>
       </section>
 
@@ -249,7 +232,7 @@ export default function HomePage() {
         <div className="container py-20 text-center">
           <h2 className="mb-4 font-bold text-3xl">Ready to try it?</h2>
           <p className="mb-8 text-lg text-primary-foreground/80">
-            Start free: 50 messages a day. Paid plans open soon.
+            Start free: 50 messages a day, up to 500 a month.
           </p>
           <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
             <Button
@@ -265,7 +248,7 @@ export default function HomePage() {
             </Button>
             <Button
               asChild
-              className="h-12 border-primary-foreground/30 px-8 text-base text-primary-foreground hover:bg-primary-foreground/10"
+              className="h-12 border-primary-foreground/40 bg-transparent px-8 text-base text-primary-foreground hover:bg-primary-foreground/10 dark:bg-transparent"
               size="lg"
               variant="outline"
             >

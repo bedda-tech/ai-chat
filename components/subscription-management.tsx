@@ -11,6 +11,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CHECKOUT_CLOSED_NOTE, PAID_CHECKOUT_OPEN } from "@/lib/site";
 
 type DbTier = "free" | "pro" | "premium" | "enterprise";
 
@@ -169,11 +170,17 @@ export function SubscriptionManagement({
           </div>
         )}
 
-        {currentTier === "free" && (
+        {currentTier === "free" && !PAID_CHECKOUT_OPEN && (
+          <p className="text-muted-foreground text-sm">
+            Plus ($12), Pro ($25) and Max ($50) a month: {CHECKOUT_CLOSED_NOTE}
+          </p>
+        )}
+
+        {currentTier === "free" && PAID_CHECKOUT_OPEN && (
           <div className="space-y-3">
             <p className="text-muted-foreground text-sm">
-              Upgrade to unlock all 36+ AI models, more messages, and advanced
-              features.
+              Upgrade to unlock every model in the app and more messages per
+              day.
             </p>
             <div className="flex flex-col gap-2">
               <Button
@@ -187,12 +194,9 @@ export function SubscriptionManagement({
                     Processing...
                   </>
                 ) : (
-                  "Start 7-day free trial — then $12/mo"
+                  "Upgrade to Plus — $12/mo"
                 )}
               </Button>
-              <p className="text-center text-muted-foreground text-xs">
-                No charge for 7 days. Cancel anytime.
-              </p>
               <Button
                 className="w-full"
                 disabled={loading}
@@ -227,7 +231,7 @@ export function SubscriptionManagement({
           </div>
         )}
 
-        {planInfo.nextPlan && currentTier !== "free" && (
+        {planInfo.nextPlan && currentTier !== "free" && PAID_CHECKOUT_OPEN && (
           <div className="space-y-2">
             <p className="text-muted-foreground text-sm">
               Upgrade to {planInfo.nextPlan.name} for more messages and
@@ -276,7 +280,7 @@ export function SubscriptionManagement({
       </CardContent>
       <CardFooter className="flex-col items-start space-y-1">
         <p className="text-muted-foreground text-xs">
-          All plans include automatic billing. Cancel anytime.
+          Paid plans renew monthly until you cancel. Cancel anytime.
         </p>
         {isPaid && (
           <p className="text-muted-foreground text-xs">
