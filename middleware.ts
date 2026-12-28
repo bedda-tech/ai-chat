@@ -3,7 +3,6 @@ import { getToken } from "next-auth/jwt";
 import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
 import {
   GUEST_MODE_ENABLED,
-  LEGACY_MARKETING_ENABLED,
   STUDIO_ENABLED,
 } from "./lib/flags";
 
@@ -28,21 +27,22 @@ export async function middleware(request: NextRequest) {
     });
   }
 
-  // Old pages promise things we do not sell. Temporary redirects until they are rewritten.
-  if (!LEGACY_MARKETING_ENABLED) {
-    if (pathname.startsWith("/join/")) {
-      const url = new URL("/register", request.url);
-      url.searchParams.set("ref", pathname.split("/")[2] ?? "");
-      return NextResponse.redirect(url);
-    }
-    if (
-      ["/blog", "/roadmap", "/models", "/teams", "/developers", "/for"].some(
-        (p) => pathname === p || pathname.startsWith(`${p}/`)
-      ) ||
-      pathname.startsWith("/compare/")
-    ) {
-      return NextResponse.redirect(new URL("/home", request.url));
-    }
+  // Removed marketing pages (blog, comparisons, use cases, models, teams, developers, roadmap)
+  // made claims the product does not meet. Permanent redirects to /home.
+  if (
+    ["/blog", "/roadmap", "/models", "/teams", "/developers", "/for"].some(
+      (p) => pathname === p || pathname.startsWith(`${p}/`)
+    ) ||
+    pathname.startsWith("/compare/")
+  ) {
+    return NextResponse.redirect(new URL("/home", request.url), 308);
+  }
+
+  // Referral links go straight to sign-up.
+  if (pathname.startsWith("/join/")) {
+    const url = new URL("/register", request.url);
+    url.searchParams.set("ref", pathname.split("/")[2] ?? "");
+    return NextResponse.redirect(url);
   }
 
   // The no-account trial page only works with guest sessions.
@@ -66,14 +66,10 @@ export async function middleware(request: NextRequest) {
     pathname.startsWith("/api/cron/") ||
     pathname.startsWith("/api/unsubscribe") ||
     pathname.startsWith("/api/verify-email") || // Self-authenticating HMAC link from the confirmation email
-    pathname.startsWith("/compare/") || // SEO comparison pages — must be crawlable
-    pathname === "/blog" ||
-    pathname.startsWith("/blog/") || // SEO blog — must be crawlable
     pathname.startsWith("/join/") || // Referral landing pages
     [
       "/home",
       "/pricing",
-      "/roadmap",
       "/privacy",
       "/terms",
       "/refund",

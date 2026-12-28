@@ -21,7 +21,3 @@ export const CONNECTORS_ENABLED =
 /** Google, GitHub and SSO sign-in buttons. Off unless their credentials are set. */
 export const SOCIAL_LOGIN_ENABLED =
   process.env.NEXT_PUBLIC_SOCIAL_LOGIN_ENABLED === "true";
-
-/** Old articles, comparison, roadmap, model and team pages. Off until they are rewritten to match the product. */
-export const LEGACY_MARKETING_ENABLED =
-  process.env.NEXT_PUBLIC_LEGACY_MARKETING_ENABLED === "true";
