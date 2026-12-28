@@ -83,10 +83,13 @@ export async function POST(request: Request) {
     try {
       const data = await put(`${filename}`, fileBuffer, {
         access: "public",
+        // Same file name from two people must not clash, and the address must not be guessable.
+        addRandomSuffix: true,
       });
 
       return NextResponse.json(data);
-    } catch (_error) {
+    } catch (error) {
+      console.error("File upload failed", error);
       return NextResponse.json({ error: "Upload failed" }, { status: 500 });
     }
   } catch (_error) {
