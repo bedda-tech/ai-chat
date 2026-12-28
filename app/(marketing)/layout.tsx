@@ -13,7 +13,7 @@ export default function MarketingLayout({
       <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="container flex h-14 items-center">
           <div className="mr-4 flex">
-            <Link className="mr-6 flex items-center space-x-2" href="/">
+            <Link className="mr-4 flex items-center space-x-2 sm:mr-6" href="/">
               <Image
                 alt="Bedda Logo"
                 className="h-6 w-6"
@@ -25,9 +25,9 @@ export default function MarketingLayout({
               />
               <span className="hidden font-bold sm:inline-block">bedda.ai</span>
             </Link>
-            <nav className="flex items-center space-x-6 font-medium text-sm">
+            <nav className="flex items-center gap-6 font-medium text-sm">
               <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
+                className="hidden text-foreground/60 transition-colors hover:text-foreground/80 sm:inline"
                 href="/home"
               >
                 Home
@@ -39,7 +39,7 @@ export default function MarketingLayout({
                 Pricing
               </Link>
               <Link
-                className="text-foreground/60 transition-colors hover:text-foreground/80"
+                className="hidden text-foreground/60 transition-colors hover:text-foreground/80 sm:inline"
                 href="/contact"
               >
                 Contact

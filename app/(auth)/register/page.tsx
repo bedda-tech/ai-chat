@@ -1,8 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
-import { useSession } from "next-auth/react";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useActionState, useEffect, useState } from "react";
 import { AuthForm } from "@/components/auth-form";
 import { SocialLoginButtons } from "@/components/social-login-buttons";
@@ -11,7 +10,6 @@ import { toast } from "@/components/toast";
 import { type RegisterActionState, register } from "../actions";
 
 function RegisterForm() {
-  const router = useRouter();
   const searchParams = useSearchParams();
   const plan = searchParams.get("plan");
   const ref = searchParams.get("ref");
@@ -25,8 +23,6 @@ function RegisterForm() {
       status: "idle",
     }
   );
-
-  const { update: updateSession } = useSession();
 
   useEffect(() => {
     if (state.status === "user_exists") {
@@ -42,15 +38,12 @@ function RegisterForm() {
       toast({ type: "success", description: "Account created successfully!" });
 
       setIsSuccessful(true);
-      updateSession();
-      if (plan) {
-        router.push(`/upgrade?plan=${plan}`);
-      } else {
-        router.refresh();
-      }
+      // Full page load: picks up the new session cookie everywhere, exactly once.
+      window.location.assign(
+        plan ? `/upgrade?plan=${encodeURIComponent(plan)}` : "/"
+      );
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [state.status, plan, router, updateSession]);
+  }, [state, plan]);
 
   const handleSubmit = (formData: FormData) => {
     setEmail(formData.get("email") as string);
