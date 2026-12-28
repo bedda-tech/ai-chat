@@ -44,10 +44,7 @@ export function ReferralCard() {
   return (
     <div className="space-y-4">
       <p className="text-muted-foreground text-sm">
-        Share your link with friends. Anyone who signs up gets a{" "}
-        <strong>14-day free trial</strong> of Plus (double the standard 7 days).
-        Every referral helps us grow — we&apos;ll reach out with a thank-you
-        bonus for active referrers.
+        Share your link with friends. The free plan is open to everyone.
       </p>
 
       <div className="flex items-center gap-2">

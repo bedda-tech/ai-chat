@@ -1,204 +1,153 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AcceptableUseText } from "@/components/acceptable-use-text";
+import { LegalPage, LegalSection } from "@/components/legal-page";
+import { COMPANY, PAID_CHECKOUT_OPEN } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Terms of Use | bedda.ai",
-  description: "Terms and conditions for using bedda.ai.",
+  title: "Terms of Service | bedda.ai",
+  description: "Terms of service for bedda.ai, operated by BeddaTech, LLC.",
 };
 
 export default function TermsPage() {
   return (
-    <div className="container py-12 md:py-24">
-      <div className="mx-auto max-w-3xl space-y-8">
-        <div>
-          <h1 className="font-bold text-3xl md:text-4xl">Terms of Use</h1>
-          <p className="mt-2 text-muted-foreground">
-            Effective date: February 28, 2026
-          </p>
-        </div>
-
-        <p className="text-muted-foreground leading-relaxed">
-          These Terms of Use (&quot;Terms&quot;) govern your use of bedda.ai,
-          operated by Bedda Tech (&quot;we&quot;, &quot;us&quot;, or
-          &quot;our&quot;). By using our service, you agree to these Terms.
+    <LegalPage title="Terms of Service" updated="December 28, 2026">
+      <LegalSection title="1. Who we are">
+        <p>
+          bedda.ai is operated by <strong>{COMPANY.name}</strong>, an Arizona
+          limited liability company, {COMPANY.address} (&quot;we&quot;,
+          &quot;us&quot;). Contact:{" "}
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. By using
+          bedda.ai you agree to these terms.
         </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">1. Service Description</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            bedda.ai is an AI chat platform that provides access to multiple AI
-            models from various providers through a unified interface. We offer
-            features including text conversations, image generation, file
-            uploads, web search, and code execution.
-          </p>
-        </section>
+      <LegalSection title="2. Who can use bedda.ai">
+        <p>
+          You must be 18 or older. If you use bedda.ai for an organization, you
+          confirm that you may bind it to these terms. One person per account.
+          Keep your sign-in safe; you are responsible for activity in your
+          account.
+        </p>
+        <p>
+          You may not use bedda.ai from mainland China, Cuba, Iran, North Korea,
+          Syria, or the Crimea, Donetsk or Luhansk regions of Ukraine, or if you
+          appear on a US sanctions list. We may limit or close access where US
+          export-control or sanctions law requires it.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">2. Account Responsibilities</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            You are responsible for maintaining the security of your account
-            credentials. You must provide accurate information when creating an
-            account. You are responsible for all activity that occurs under your
-            account. Notify us immediately if you suspect unauthorized access.
-          </p>
-        </section>
+      <LegalSection title="3. What bedda.ai is">
+        <p>
+          An AI assistant for writing, code and research. You send messages,
+          documents and images; language models from third-party providers
+          generate the replies, text and code (&quot;Outputs&quot;). bedda.ai
+          does not generate images, voice or video.
+        </p>
+        <p>
+          <strong>
+            Outputs are produced by AI and can be wrong, incomplete or out of
+            date.
+          </strong>{" "}
+          They are not legal, medical, financial or other professional advice.
+          Check anything important before you rely on it.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">3. Acceptable Use</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            You agree not to use the service to:
-          </p>
-          <ul className="list-disc space-y-2 pl-6 text-muted-foreground">
-            <li>Violate any applicable laws or regulations</li>
-            <li>
-              Generate content that is harmful, abusive, threatening, or
-              harassing
-            </li>
-            <li>
-              Generate child sexual abuse material or non-consensual intimate
-              imagery
-            </li>
-            <li>Impersonate others or misrepresent your identity</li>
-            <li>
-              Attempt to gain unauthorized access to the service or its systems
-            </li>
-            <li>Interfere with or disrupt the service for other users</li>
-            <li>
-              Use automated means to access the service beyond provided APIs
-            </li>
-            <li>Circumvent usage limits or subscription restrictions</li>
-          </ul>
-        </section>
+      <LegalSection title="4. Your content">
+        <p>
+          You keep the rights you have in what you send. As between you and us,
+          and as far as the law allows, you own the Outputs created for you. You
+          give us a license to store, process and transmit your content only to
+          run, secure and support the service. Other users may receive similar
+          Outputs.
+        </p>
+        <p>
+          A conversation you set to public can be read by anyone who has its
+          link, until you set it back to private.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">4. Intellectual Property</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            You retain ownership of the content you create and input into the
-            service. We do not claim ownership of your conversations or uploaded
-            files. The bedda.ai platform, including its design, code, and
-            branding, is owned by Bedda Tech and protected by intellectual
-            property laws.
-          </p>
-        </section>
+      <LegalSection title="5. Acceptable use">
+        <AcceptableUseText />
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">5. AI-Generated Content</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            AI-generated responses are produced by third-party AI models and may
-            contain inaccuracies, errors, or biases. You are responsible for
-            reviewing and verifying any AI-generated content before relying on
-            it. We do not guarantee the accuracy, completeness, or suitability
-            of AI-generated content for any particular purpose.
-          </p>
-        </section>
+      <LegalSection title="6. Plans, payment and limits">
+        <p>
+          The free and paid plans, their prices in US dollars and their message
+          limits are on the <Link href="/pricing">pricing page</Link>.
+          {!PAID_CHECKOUT_OPEN && (
+            <>
+              {" "}
+              <strong>Paid plans are not on sale yet.</strong> When they are,
+              this section applies.
+            </>
+          )}
+        </p>
+        <p>
+          Paid plans are sold on our website through Dodo Payments as merchant
+          of record: Dodo Payments sells the plan to you as our authorized
+          reseller, appears on your card statement, collects any sales tax or
+          VAT, and handles payment questions and refunds with us. Its{" "}
+          <a href="https://dodopayments.com/legal/buyer-terms">Buyer Terms</a>{" "}
+          apply to the purchase.
+        </p>
+        <p>
+          Paid plans renew automatically each month until you cancel. You can
+          cancel at any time from your account settings or by writing to us;
+          cancelling stops the next renewal and you keep the plan until the end
+          of the paid period. We tell you about a price change at least 30 days
+          before your next renewal. Refunds, including the 7-day money-back
+          guarantee, are described in our{" "}
+          <Link href="/refund">refund policy</Link>.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">
-            6. Subscriptions and Payments
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Paid plans are billed on a monthly basis. You can cancel your
-            subscription at any time from your account settings. Cancellation
-            takes effect at the end of the current billing period. We offer a
-            7-day money-back guarantee for new subscriptions. Prices are subject
-            to change with 30 days notice.
-          </p>
-        </section>
+      <LegalSection title="7. Changes and availability">
+        <p>
+          We add and remove models and features, and may limit use to keep the
+          service fair and running. The service can be unavailable at times. We
+          tell you about material changes to these terms at least 30 days before
+          they apply, on this page or by email.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">7. Usage Limits</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            Each subscription tier has specific usage limits (daily messages,
-            image generations, etc.) as described on our{" "}
-            <Link
-              className="font-medium underline underline-offset-4"
-              href="/pricing"
-            >
-              pricing page
-            </Link>
-            . We reserve the right to enforce these limits and may throttle or
-            suspend access if limits are exceeded or abuse is detected.
-          </p>
-        </section>
+      <LegalSection title="8. Ending">
+        <p>
+          You can stop using bedda.ai at any time, and you can ask us to delete
+          your account by writing to{" "}
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>. We may
+          suspend or close an account that breaks these terms or the law, with
+          notice where the law requires it.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">8. Service Availability</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            We strive to maintain high availability but do not guarantee
-            uninterrupted access. The service may be temporarily unavailable due
-            to maintenance, updates, or circumstances beyond our control. We are
-            not liable for any downtime or service interruptions.
-          </p>
-        </section>
+      <LegalSection title="9. Warranty and liability">
+        <p>
+          bedda.ai is provided &quot;as is&quot;. As far as the law allows, we
+          exclude implied warranties and are not liable for indirect or
+          consequential loss, and our total liability is capped at the greater
+          of what you paid us in the 12 months before the claim and USD 50.
+          Nothing in these terms limits liability that cannot be limited by law,
+          including the statutory rights of consumers in the EU and the UK.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">9. Limitation of Liability</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            To the maximum extent permitted by law, Bedda Tech shall not be
-            liable for any indirect, incidental, special, consequential, or
-            punitive damages, including loss of profits, data, or goodwill,
-            arising from your use of or inability to use the service. Our total
-            liability shall not exceed the amount you paid us in the 12 months
-            preceding the claim.
-          </p>
-        </section>
+      <LegalSection title="10. Law and disputes">
+        <p>
+          Arizona law applies, and the courts of Maricopa County, Arizona have
+          jurisdiction. If you are a consumer in the EU or the UK, you also keep
+          the protection of the mandatory laws of your country and may bring
+          claims in your local courts.
+        </p>
+      </LegalSection>
 
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">
-            10. Disclaimer of Warranties
-          </h2>
-          <p className="text-muted-foreground leading-relaxed">
-            The service is provided &quot;as is&quot; and &quot;as
-            available&quot; without warranties of any kind, whether express or
-            implied, including but not limited to implied warranties of
-            merchantability, fitness for a particular purpose, and
-            non-infringement.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">11. Termination</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            We may suspend or terminate your access to the service at any time
-            for violation of these Terms or for any other reason at our
-            discretion. You may delete your account at any time. Upon
-            termination, your right to use the service ceases immediately.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">12. Changes to These Terms</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            We may update these Terms from time to time. We will notify you of
-            material changes by posting the updated Terms on this page and
-            updating the effective date. Your continued use of the service after
-            changes constitutes acceptance of the updated Terms.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">13. Governing Law</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            These Terms shall be governed by and construed in accordance with
-            the laws of the State of Delaware, United States, without regard to
-            its conflict of law provisions.
-          </p>
-        </section>
-
-        <section className="space-y-3">
-          <h2 className="font-semibold text-xl">14. Contact Us</h2>
-          <p className="text-muted-foreground leading-relaxed">
-            If you have any questions about these Terms, please contact us at{" "}
-            <Link
-              className="font-medium underline underline-offset-4"
-              href="mailto:matt@bedda.tech"
-            >
-              matt@bedda.tech
-            </Link>
-            .
-          </p>
-        </section>
-      </div>
-    </div>
+      <LegalSection title="11. Contact">
+        <p>
+          {COMPANY.name}, {COMPANY.address}.{" "}
+          <a href={`mailto:${COMPANY.email}`}>{COMPANY.email}</a>
+        </p>
+      </LegalSection>
+    </LegalPage>
   );
 }

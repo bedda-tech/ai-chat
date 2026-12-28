@@ -13,7 +13,7 @@ export async function sendPasswordResetEmail(
       <div style="font-family: sans-serif; max-width: 480px; margin: 0 auto; padding: 24px;">
         <h2 style="margin-bottom: 16px;">Reset your password</h2>
         <p style="color: #555; margin-bottom: 24px;">
-          We received a request to reset the password for your Bedda account.
+          We received a request to reset the password for your bedda.ai account.
           Click the button below to choose a new password. This link expires in 1 hour.
         </p>
         <a href="${resetUrl}" style="display: inline-block; background: #000; color: #fff; padding: 12px 24px; border-radius: 6px; text-decoration: none; font-weight: 600;">

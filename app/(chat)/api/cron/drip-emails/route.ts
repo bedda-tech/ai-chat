@@ -2,6 +2,7 @@ import { and, eq, gte, lt } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { type NextRequest, NextResponse } from "next/server";
 import postgres from "postgres";
+import { isCronAuthorized } from "@/lib/cron-auth";
 import * as schema from "@/lib/db/schema";
 import {
   sendDripEmailDay1,
@@ -27,8 +28,7 @@ function dayWindowAgo(daysAgo: number): { start: Date; end: Date } {
 
 export async function GET(req: NextRequest) {
   // Vercel cron jobs send this header; reject unauthorized callers
-  const secret = req.headers.get("authorization");
-  if (secret !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

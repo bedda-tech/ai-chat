@@ -1,7 +1,11 @@
 import { type NextRequest, NextResponse } from "next/server";
 import { getToken } from "next-auth/jwt";
 import { guestRegex, isDevelopmentEnvironment } from "./lib/constants";
-import { GUEST_MODE_ENABLED, STUDIO_ENABLED } from "./lib/flags";
+import {
+  GUEST_MODE_ENABLED,
+  LEGACY_MARKETING_ENABLED,
+  STUDIO_ENABLED,
+} from "./lib/flags";
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -22,6 +26,23 @@ export async function middleware(request: NextRequest) {
     return NextResponse.rewrite(new URL("/studio-disabled-404", request.url), {
       status: 404,
     });
+  }
+
+  // Old pages promise things we do not sell. Temporary redirects until they are rewritten.
+  if (!LEGACY_MARKETING_ENABLED) {
+    if (pathname.startsWith("/join/")) {
+      const url = new URL("/register", request.url);
+      url.searchParams.set("ref", pathname.split("/")[2] ?? "");
+      return NextResponse.redirect(url);
+    }
+    if (
+      ["/blog", "/roadmap", "/models", "/teams", "/developers", "/for"].some(
+        (p) => pathname === p || pathname.startsWith(`${p}/`)
+      ) ||
+      pathname.startsWith("/compare/")
+    ) {
+      return NextResponse.redirect(new URL("/home", request.url));
+    }
   }
 
   // The no-account trial page only works with guest sessions.

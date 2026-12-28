@@ -510,9 +510,9 @@ export default function KnowledgeBasePage() {
               <div className="mt-4 flex gap-3">
                 <a
                   className="inline-flex items-center rounded-md bg-amber-600 px-4 py-2 font-medium text-white text-xs hover:bg-amber-700"
-                  href="/upgrade"
+                  href="/pricing"
                 >
-                  Start free trial — $12/mo
+                  See Plus — $12/mo
                 </a>
                 <a
                   className="inline-flex items-center rounded-md border border-amber-400 px-4 py-2 font-medium text-amber-700 text-xs hover:bg-amber-100 dark:border-amber-600 dark:text-amber-400 dark:hover:bg-amber-900/30"

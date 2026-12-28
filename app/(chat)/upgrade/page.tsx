@@ -1,6 +1,7 @@
 import { redirect } from "next/navigation";
 import { auth } from "@/app/(auth)/auth";
 import { UpgradeInitiator } from "@/components/upgrade-initiator";
+import { PAID_CHECKOUT_OPEN } from "@/lib/site";
 import { getUserTierRecord } from "@/lib/usage/tracking";
 
 const VALID_PLANS = ["plus", "pro", "max"] as const;
@@ -22,6 +23,11 @@ export default async function UpgradePage({
   const validBilling = VALID_PERIODS.includes(billing as BillingPeriod)
     ? (billing as BillingPeriod)
     : "monthly";
+
+  // No checkout while paid plans are closed: the pricing page says so.
+  if (!PAID_CHECKOUT_OPEN) {
+    redirect("/pricing");
+  }
 
   const session = await auth();
 

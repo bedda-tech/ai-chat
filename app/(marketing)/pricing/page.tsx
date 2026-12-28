@@ -6,7 +6,7 @@ import { GUEST_MODE_ENABLED } from "@/lib/flags";
 export const metadata: Metadata = {
   title: "Pricing — bedda.ai",
   description:
-    "Free: 50 messages a day. Plus $12, Pro $25 and Max $50 a month with daily message caps of 300, 1,500 and 5,000. Paid plans open soon.",
+    "Free: 50 messages a day. Plus $12, Pro $25 and Max $50 a month with daily message caps of 300, 1,500 and 5,000.",
   alternates: {
     canonical: "https://bedda.ai/pricing",
   },
@@ -23,8 +23,9 @@ export default function PricingPage() {
           the major AI models.
         </h1>
         <p className="max-w-[85%] text-muted-foreground leading-normal sm:text-lg sm:leading-7">
-          Claude, GPT, Gemini, Grok, Mistral and DeepSeek in one chat. Every
-          plan has a daily message cap.
+          Claude, GPT, Gemini, DeepSeek and GLM in one chat. Every plan has a
+          daily message cap. Prices are in US dollars, billed monthly; tax is
+          added at checkout where it applies.
         </p>
       </div>
 
@@ -55,8 +56,8 @@ export default function PricingPage() {
             </h3>
             <p className="text-muted-foreground">
               We route through the Vercel AI Gateway, a paid commercial API
-              service, under the providers&apos; terms. We do not resell API
-              keys or credits.
+              service, under the providers&apos; terms. We do not sell API keys,
+              API access or credits.
             </p>
           </div>
           <div>
@@ -64,9 +65,9 @@ export default function PricingPage() {
               Can I switch between models mid-conversation?
             </h3>
             <p className="text-muted-foreground">
-              Yes! You can switch models at any time during a conversation. Use
-              Claude for writing, GPT for coding, Gemini for research, and Grok
-              for analysis -- all in the same chat.
+              Yes! You can switch models at any time during a conversation. For
+              example, draft with Claude and check the result with Gemini in the
+              same chat.
             </p>
           </div>
           <div>
@@ -74,8 +75,8 @@ export default function PricingPage() {
               What happens when I hit my daily limit?
             </h3>
             <p className="text-muted-foreground">
-              Your limit resets at midnight UTC. Plus allows 300 messages a day,
-              Pro 1,500 and Max 5,000.
+              Your daily limit resets every day. Free allows 50 messages a day
+              and 500 a month, Plus 300 messages a day, Pro 1,500 and Max 5,000.
             </p>
           </div>
           <div>

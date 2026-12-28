@@ -1,7 +1,7 @@
 "use client";
 
 import type { DriveStep } from "driver.js";
-import { STUDIO_ENABLED } from "@/lib/flags";
+import { STUDIO_ENABLED, WEB_SEARCH_ENABLED } from "@/lib/flags";
 import "driver.js/dist/driver.css";
 import { useEffect } from "react";
 
@@ -31,9 +31,9 @@ export function OnboardingTour() {
           {
             element: '[data-tour="model-selector"]',
             popover: {
-              title: "36+ AI Models",
+              title: "Choose a model",
               description:
-                "Choose from GPT-5, Claude, Gemini, Grok, and 36+ more — all in one subscription.",
+                "Pick Claude, GPT, Gemini, DeepSeek or GLM, and switch at any time.",
               side: "bottom",
               align: "start",
             },
@@ -89,7 +89,9 @@ export function OnboardingTour() {
             },
           },
         ].filter(
-          (step) => STUDIO_ENABLED || !step.element.includes("studio-link")
+          (step) =>
+            (STUDIO_ENABLED || !step.element.includes("studio-link")) &&
+            (WEB_SEARCH_ENABLED || !step.element.includes("deep-research"))
         ) as DriveStep[],
       });
 

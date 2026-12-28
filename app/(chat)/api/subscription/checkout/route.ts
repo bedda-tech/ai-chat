@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/app/(auth)/auth";
 import { getUser } from "@/lib/db/queries";
+import { CHECKOUT_CLOSED_NOTE, PAID_CHECKOUT_OPEN } from "@/lib/site";
 import { createCheckoutSession } from "@/lib/stripe";
 import {
   checkoutDenialResponse,
@@ -24,6 +25,13 @@ export async function POST(req: Request) {
 
     if (!session?.user?.email) {
       return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
+    if (!PAID_CHECKOUT_OPEN) {
+      return NextResponse.json(
+        { error: `Paid plans: ${CHECKOUT_CLOSED_NOTE}` },
+        { status: 503 }
+      );
     }
 
     const denial = checkoutDenialResponse(session.user);

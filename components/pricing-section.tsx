@@ -11,13 +11,9 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { CHECKOUT_CLOSED_NOTE, PAID_CHECKOUT_OPEN } from "@/lib/site";
 
-// Paid checkout is closed until a payment processor is live again (Stripe closed the account on
-// 20 Nov 2026). While closed, paid plans send people to the free sign-up with one honest line
-// instead of a checkout that cannot take a card. Reopen: NEXT_PUBLIC_PAID_CHECKOUT_OPEN=true.
-const paidCheckoutOpen = process.env.NEXT_PUBLIC_PAID_CHECKOUT_OPEN === "true";
-const checkoutClosedNote =
-  "Paid plans open soon. Start free today and upgrade when they do.";
+const paidCheckoutOpen = PAID_CHECKOUT_OPEN;
 
 const tiers = [
   {
@@ -27,8 +23,8 @@ const tiers = [
     description: "Try the standard AI models",
     icon: null,
     features: [
-      "50 messages per day",
-      "Standard AI models (Haiku, Flash, GPT-5 Nano, DeepSeek)",
+      "50 messages per day, up to 500 per month",
+      "Standard AI models (Claude Haiku, Gemini Flash, GPT-5 Nano and Mini, DeepSeek, GLM)",
       "Basic text and code artifacts",
       "File uploads (images, documents)",
     ],
@@ -45,10 +41,9 @@ const tiers = [
     icon: Zap,
     features: [
       "300 messages per day",
-      "All 36+ AI models (Claude, GPT-5, Gemini, Grok, etc.)",
-      "Web search with citations",
+      "Every model in the app (Claude, GPT, Gemini, DeepSeek, GLM)",
       "Ask questions about your documents",
-      "Cross-conversation memory",
+      "Memory across conversations",
       "File uploads (25MB)",
     ],
     cta: "Choose Plus",
@@ -142,12 +137,12 @@ export function PricingSection() {
                   variant={tier.highlighted ? "default" : "outline"}
                 >
                   <Link href={href}>
-                    {checkoutClosed ? "Start free" : tier.cta}
+                    {checkoutClosed ? "Start with Free" : tier.cta}
                   </Link>
                 </Button>
                 {checkoutClosed && (
                   <p className="text-center text-muted-foreground text-xs">
-                    {checkoutClosedNote}
+                    {CHECKOUT_CLOSED_NOTE}
                   </p>
                 )}
               </CardFooter>

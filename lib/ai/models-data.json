@@ -52,12 +52,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "complex reasoning",
-          "coding",
-          "analysis",
-          "writing"
-        ]
+        "idealFor": ["complex reasoning", "coding", "analysis", "writing"]
       }
     },
     {
@@ -111,11 +106,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "advanced reasoning",
-          "complex tasks",
-          "multimodal"
-        ]
+        "idealFor": ["advanced reasoning", "complex tasks", "multimodal"]
       }
     },
     {
@@ -140,11 +131,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 1.0,
-        "idealFor": [
-          "extended thinking",
-          "hard problems",
-          "advanced reasoning"
-        ]
+        "idealFor": ["extended thinking", "hard problems", "advanced reasoning"]
       }
     },
     {
@@ -198,11 +185,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "deep analysis",
-          "research",
-          "complex reasoning"
-        ]
+        "idealFor": ["deep analysis", "research", "complex reasoning"]
       }
     },
     {
@@ -227,11 +210,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "creative tasks",
-          "complex reasoning",
-          "novel problems"
-        ]
+        "idealFor": ["creative tasks", "complex reasoning", "novel problems"]
       }
     },
     {
@@ -285,11 +264,7 @@
       "config": {
         "maxSteps": 7,
         "temperature": 0.7,
-        "idealFor": [
-          "advanced reasoning",
-          "complex tasks",
-          "multimodal"
-        ]
+        "idealFor": ["advanced reasoning", "complex tasks", "multimodal"]
       }
     },
     {
@@ -314,11 +289,7 @@
       "config": {
         "maxSteps": 10,
         "temperature": 0.7,
-        "idealFor": [
-          "complex research",
-          "advanced coding",
-          "nuanced analysis"
-        ]
+        "idealFor": ["complex research", "advanced coding", "nuanced analysis"]
       }
     },
     {
@@ -343,11 +314,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "reasoning",
-          "coding",
-          "analysis"
-        ]
+        "idealFor": ["reasoning", "coding", "analysis"]
       }
     },
     {
@@ -411,36 +378,6 @@
       }
     },
     {
-      "id": "anthropic-claude-sonnet-4",
-      "gatewayId": "anthropic/claude-sonnet-4",
-      "provider": "anthropic",
-      "name": "Claude Sonnet 4",
-      "description": "Advanced Claude model with strong reasoning and extended thinking",
-      "contextWindow": 200000,
-      "pricing": {
-        "input": 3.0,
-        "output": 15.0,
-        "cachedInput": 0.3,
-        "cachedOutput": 3.75
-      },
-      "capabilities": {
-        "vision": true,
-        "toolCalling": true,
-        "reasoning": true,
-        "imageGeneration": false
-      },
-      "config": {
-        "maxSteps": 8,
-        "temperature": 0.7,
-        "idealFor": [
-          "complex reasoning",
-          "extended thinking",
-          "analysis",
-          "research"
-        ]
-      }
-    },
-    {
       "id": "openai-gpt-4.1-mini",
       "gatewayId": "openai/gpt-4.1-mini",
       "provider": "openai",
@@ -462,11 +399,7 @@
       "config": {
         "maxSteps": 5,
         "temperature": 0.7,
-        "idealFor": [
-          "efficient processing",
-          "everyday tasks",
-          "multimodal"
-        ]
+        "idealFor": ["efficient processing", "everyday tasks", "multimodal"]
       }
     },
     {
@@ -491,11 +424,7 @@
       "config": {
         "maxSteps": 8,
         "temperature": 0.7,
-        "idealFor": [
-          "complex tasks",
-          "advanced reasoning",
-          "multimodal"
-        ]
+        "idealFor": ["complex tasks", "advanced reasoning", "multimodal"]
       }
     },
     {
@@ -520,11 +449,7 @@
       "config": {
         "maxSteps": 4,
         "temperature": 0.7,
-        "idealFor": [
-          "ultra-fast responses",
-          "simple tasks",
-          "high throughput"
-        ]
+        "idealFor": ["ultra-fast responses", "simple tasks", "high throughput"]
       }
     },
     {
@@ -549,11 +474,7 @@
       "config": {
         "maxSteps": 6,
         "temperature": 0.7,
-        "idealFor": [
-          "fast responses",
-          "efficient processing",
-          "multimodal"
-        ]
+        "idealFor": ["fast responses", "efficient processing", "multimodal"]
       }
     },
     {
@@ -578,11 +499,7 @@
       "config": {
         "maxSteps": 7,
         "temperature": 0.7,
-        "idealFor": [
-          "advanced reasoning",
-          "complex tasks",
-          "multimodal"
-        ]
+        "idealFor": ["advanced reasoning", "complex tasks", "multimodal"]
       }
     },
     {
@@ -649,9 +566,7 @@
       "provider": "google",
       "name": "Gemini 2.5 Flash",
       "description": "Fast Gemini model with enhanced speed and Google Search grounding — available on the free plan",
-      "tags": [
-        "free"
-      ],
+      "tags": ["free"],
       "warning": "Free plan model — may be slower during peak hours",
       "contextWindow": 1000000,
       "pricing": {
@@ -669,11 +584,7 @@
       "config": {
         "maxSteps": 6,
         "temperature": 0.7,
-        "idealFor": [
-          "fast responses",
-          "Google Search grounding",
-          "multimodal"
-        ]
+        "idealFor": ["fast responses", "Google Search grounding", "multimodal"]
       }
     },
     {
@@ -698,11 +609,7 @@
       "config": {
         "maxSteps": 5,
         "temperature": 0.7,
-        "idealFor": [
-          "web search",
-          "browser integration",
-          "open source"
-        ]
+        "idealFor": ["web search", "browser integration", "open source"]
       }
     },
     {
@@ -727,11 +634,7 @@
       "config": {
         "maxSteps": 7,
         "temperature": 0.7,
-        "idealFor": [
-          "multimodal tasks",
-          "vision",
-          "structured outputs"
-        ]
+        "idealFor": ["multimodal tasks", "vision", "structured outputs"]
       }
     },
     {
@@ -756,12 +659,7 @@
       "config": {
         "maxSteps": 7,
         "temperature": 0.7,
-        "idealFor": [
-          "complex reasoning",
-          "STEM",
-          "coding",
-          "analysis"
-        ]
+        "idealFor": ["complex reasoning", "STEM", "coding", "analysis"]
       }
     },
     {
@@ -786,11 +684,7 @@
       "config": {
         "maxSteps": 6,
         "temperature": 0.7,
-        "idealFor": [
-          "general purpose",
-          "Chinese language",
-          "multimodal"
-        ]
+        "idealFor": ["general purpose", "Chinese language", "multimodal"]
       }
     },
     {
@@ -799,9 +693,7 @@
       "provider": "deepseek",
       "name": "DeepSeek R1",
       "description": "DeepSeek's reasoning model — step-by-step thinking for math, science, and complex problems, available on the free plan",
-      "tags": [
-        "free"
-      ],
+      "tags": ["free"],
       "warning": "Free plan model — may be slower / subject to availability during peak hours",
       "contextWindow": 128000,
       "pricing": {
@@ -819,74 +711,7 @@
       "config": {
         "maxSteps": 1,
         "temperature": 0.6,
-        "idealFor": [
-          "math",
-          "science",
-          "logical reasoning",
-          "complex analysis"
-        ]
-      }
-    },
-    {
-      "id": "openai-o3",
-      "gatewayId": "openai/o3",
-      "provider": "openai",
-      "name": "o3",
-      "description": "OpenAI's most capable reasoning model — extended thinking for the hardest problems in math, science, and coding",
-      "contextWindow": 200000,
-      "pricing": {
-        "input": 10.0,
-        "output": 40.0,
-        "cachedInput": 2.5,
-        "cachedOutput": null
-      },
-      "capabilities": {
-        "vision": true,
-        "toolCalling": true,
-        "reasoning": true,
-        "imageGeneration": false
-      },
-      "config": {
-        "maxSteps": 5,
-        "temperature": 1.0,
-        "idealFor": [
-          "complex reasoning",
-          "advanced math",
-          "hard coding problems",
-          "science",
-          "agentic tasks"
-        ]
-      }
-    },
-    {
-      "id": "openai-o4-mini",
-      "gatewayId": "openai/o4-mini",
-      "provider": "openai",
-      "name": "o4-mini",
-      "description": "Fast and efficient OpenAI reasoning model — o-series intelligence at lower cost with multimodal support",
-      "contextWindow": 200000,
-      "pricing": {
-        "input": 1.1,
-        "output": 4.4,
-        "cachedInput": 0.275,
-        "cachedOutput": null
-      },
-      "capabilities": {
-        "vision": true,
-        "toolCalling": true,
-        "reasoning": true,
-        "imageGeneration": false
-      },
-      "config": {
-        "maxSteps": 5,
-        "temperature": 1.0,
-        "idealFor": [
-          "reasoning",
-          "math",
-          "coding",
-          "multimodal analysis",
-          "efficient thinking"
-        ]
+        "idealFor": ["math", "science", "logical reasoning", "complex analysis"]
       }
     },
     {
@@ -895,9 +720,7 @@
       "provider": "krain",
       "name": "Bedda Local (KRAIN)",
       "description": "Privacy-forward local inference on Bedda's self-hosted KRAIN cluster — zero cloud data exposure, self-hosted Gemma",
-      "tags": [
-        "experimental"
-      ],
+      "tags": ["experimental"],
       "warning": "~20-40s response time, local inference",
       "contextWindow": 8192,
       "pricing": {

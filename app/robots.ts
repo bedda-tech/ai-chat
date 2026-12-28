@@ -1,6 +1,6 @@
 import type { MetadataRoute } from "next";
 
-const BASE_URL = "https://bedda.ai";
+const BASE_URL = "https://www.bedda.ai";
 
 export default function robots(): MetadataRoute.Robots {
   return {
@@ -10,11 +10,13 @@ export default function robots(): MetadataRoute.Robots {
         allow: [
           "/",
           "/pricing",
-          "/roadmap",
           "/register",
           "/login",
           "/privacy",
           "/terms",
+          "/refund",
+          "/acceptable-use",
+          "/contact",
         ],
         disallow: [
           "/api/",

@@ -3,6 +3,7 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { type NextRequest, NextResponse } from "next/server";
 import postgres from "postgres";
 import modelsData from "@/lib/ai/models-data.json" with { type: "json" };
+import { isCronAuthorized } from "@/lib/cron-auth";
 import * as schema from "@/lib/db/schema";
 import { sendMonthlyUsageReportEmail } from "@/lib/email/send-monthly-report";
 
@@ -31,8 +32,7 @@ function getPreviousMonth(): { start: Date; end: Date; label: string } {
 }
 
 export async function GET(req: NextRequest) {
-  const secret = req.headers.get("authorization");
-  if (secret !== `Bearer ${process.env.CRON_SECRET}`) {
+  if (!isCronAuthorized(req)) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 
