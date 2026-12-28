@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 
 const BASE_URL = "https://www.bedda.ai";
 
-/** Public pages only. Old article, comparison and model pages are closed: see LEGACY_MARKETING_ENABLED. */
+/** Public pages only. Blog, comparison, use-case and model pages were removed (they redirect to /home). */
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     "/home",
