@@ -181,7 +181,7 @@ export default function HomePage() {
             Only what works today.
           </p>
         </div>
-        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
           {features.map((feature) => (
             <div className="rounded-lg border bg-card p-6" key={feature.title}>
               <feature.icon className="mb-4 h-8 w-8 text-primary" />
@@ -248,7 +248,7 @@ export default function HomePage() {
             </Button>
             <Button
               asChild
-              className="h-12 border-primary-foreground/30 px-8 text-base text-primary-foreground hover:bg-primary-foreground/10"
+              className="h-12 border-primary-foreground/40 bg-transparent px-8 text-base text-primary-foreground hover:bg-primary-foreground/10 dark:bg-transparent"
               size="lg"
               variant="outline"
             >
