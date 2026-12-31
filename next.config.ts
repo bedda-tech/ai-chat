@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
       {
         source: "/vlog",
         destination:
-          "/register?utm_source=vlog&utm_medium=video&utm_campaign=ep01",
+          "https://chat.bedda.ai/sign-in?utm_source=vlog&utm_medium=video&utm_campaign=ep01",
         permanent: false,
       },
     ];

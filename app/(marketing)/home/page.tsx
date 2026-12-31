@@ -1,262 +1,96 @@
-import {
-  ArrowRight,
-  Brain,
-  Clock,
-  Database,
-  FileUp,
-  GitCompare,
-  Shield,
-  Zap,
-} from "lucide-react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Button } from "@/components/ui/button";
-import { GUEST_MODE_ENABLED } from "@/lib/flags";
+import { StarCanvas } from "@/components/marketing/star-canvas";
+import { chatUrl } from "@/lib/chat-url";
+
+const TITLE = "bedda.ai: start with a question";
+const DESCRIPTION =
+  "bedda chat answers, reads your files, and makes the document or the picture you needed. Free, in your browser.";
+const IMAGE = "https://www.bedda.ai/images/og-image.png";
 
 export const metadata: Metadata = {
-  title: "bedda.ai — One assistant, the major AI models",
-  description:
-    "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Switch models in the middle of a conversation.",
+  title: TITLE,
+  description: DESCRIPTION,
   openGraph: {
-    title: "bedda.ai — One assistant, the major AI models",
-    description:
-      "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat.",
-    url: "https://bedda.ai",
-    images: [
-      {
-        url: "https://bedda.ai/images/og-image.png",
-        width: 1200,
-        height: 630,
-        alt: "bedda.ai — One assistant, the major AI models",
-      },
-    ],
+    title: TITLE,
+    description: DESCRIPTION,
+    url: "https://www.bedda.ai",
+    siteName: "bedda.ai",
+    images: [{ url: IMAGE, width: 1200, height: 630, alt: TITLE }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "bedda.ai — One assistant, the major AI models",
-    images: ["https://bedda.ai/images/og-image.png"],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [IMAGE],
   },
-  alternates: {
-    canonical: "https://bedda.ai",
-  },
+  alternates: { canonical: "https://www.bedda.ai" },
 };
 
-const models = [
-  { name: "Claude", provider: "Anthropic", tag: "Writing and code" },
-  { name: "GPT", provider: "OpenAI", tag: "General use" },
-  { name: "Gemini", provider: "Google", tag: "Long documents" },
-  { name: "DeepSeek", provider: "DeepSeek", tag: "Reasoning" },
-  { name: "GLM", provider: "Z.ai", tag: "Open weights" },
+// Add { shape: "search", title: "It looks things up.", text: "Ask about something that happened this morning. It searches the web
+// before it answers." } as the first one when web search works for a new visitor (task #24507).
+const sections = [
+  {
+    shape: "page",
+    title: "It writes the document.",
+    text: "Describe the letter, the plan or the report. Ask for changes, and every version is kept.",
+  },
+  {
+    shape: "picture",
+    title: "It draws the picture.",
+    text: "Say what you have in mind. The picture appears in your chat.",
+  },
+  {
+    shape: "devices",
+    title: "It goes where you go.",
+    text: "One account for your phone and your computer, with your chats, projects and files in it. Apps for iPhone and Android are on the way.",
+  },
 ];
 
-const features = [
-  {
-    icon: GitCompare,
-    title: "Model switching and comparison",
-    description:
-      "Switch models in the middle of a conversation, or compare responses side by side.",
-  },
-  {
-    icon: Database,
-    title: "Ask about your documents",
-    description:
-      "Upload documents and ask questions about them. On the paid plans.",
-  },
-  {
-    icon: Brain,
-    title: "Memory across conversations",
-    description: "bedda.ai can remember what you tell it between chats.",
-  },
-  {
-    icon: FileUp,
-    title: "File uploads",
-    description: "Attach images and documents to a conversation.",
-  },
-];
+function Go({ from }: { from: string }) {
+  return (
+    <div className="stage-go">
+      <a className="site-button" href={chatUrl(from)}>
+        Open bedda chat
+      </a>
+      <span>Free. No card needed.</span>
+    </div>
+  );
+}
 
 export default function HomePage() {
   return (
-    <div className="flex flex-col">
-      {/* Hero */}
-      <section className="container py-20 text-center md:py-32">
-        <div className="mx-auto max-w-4xl">
-          <h1 className="mb-6 font-bold text-4xl tracking-tight sm:text-5xl md:text-7xl">
-            One assistant,
-            <br />
-            the major AI models.
-          </h1>
-          <p className="mx-auto mb-10 max-w-2xl text-lg text-muted-foreground sm:text-xl">
-            Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM
-            in one chat. Switch models in the middle of a conversation.
+    <>
+      <StarCanvas />
+      <section className="stage" data-stage>
+        <div>
+          <h1>Start with a question.</h1>
+          <p>
+            bedda chat answers, reads your files, and makes the document or the
+            picture you needed.
           </p>
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Button asChild className="h-12 px-8 text-base" size="lg">
-              <Link href="/register">
-                Get started free
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              className="h-12 px-8 text-base"
-              size="lg"
-              variant="outline"
-            >
-              <Link href="/pricing">See plans</Link>
-            </Button>
+          <Go from="hero" />
+        </div>
+      </section>
+      {sections.map((s) => (
+        <section
+          className="stage"
+          data-shape={s.shape}
+          data-stage
+          key={s.shape}
+        >
+          <div>
+            <h2>{s.title}</h2>
+            <p>{s.text}</p>
           </div>
-          {GUEST_MODE_ENABLED && (
-            <p className="mt-4 text-muted-foreground text-sm">
-              <Link
-                className="underline underline-offset-4 transition-colors hover:text-foreground"
-                href="/try"
-              >
-                Or try 3 models without an account →
-              </Link>
-            </p>
-          )}
+        </section>
+      ))}
+      <section className="stage" data-shape="word" data-stage>
+        <div>
+          <h2>What do you need today?</h2>
+          <p>Ask it now. It works in the browser you already have open.</p>
+          <Go from="end" />
         </div>
       </section>
-
-      {/* How it works */}
-      <section className="border-y bg-muted/30">
-        <div className="container py-12">
-          <div className="mx-auto max-w-3xl space-y-4 text-center">
-            <h2 className="font-bold text-2xl">How it works</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              bedda.ai is a productivity assistant made by BeddaTech, LLC
-              (Arizona, USA). It calls the models through Vercel AI Gateway, a
-              paid commercial API service, under the providers&apos; terms. We
-              do not sell API keys, API access or credits. Every account has a
-              daily message cap.
-            </p>
-            <h2 className="pt-4 font-bold text-2xl">What it is not</h2>
-            <p className="text-muted-foreground leading-relaxed">
-              No companion or role-play characters, no adult content, no image,
-              voice or video generation, no face swap.{" "}
-              <Link
-                className="underline underline-offset-4 transition-colors hover:text-foreground"
-                href="/acceptable-use"
-              >
-                Acceptable use
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Model showcase */}
-      <section className="container py-20">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <h2 className="mb-4 font-bold text-3xl">
-            The major AI models, in one place
-          </h2>
-          <p className="text-lg text-muted-foreground">
-            Switch models anytime and compare responses.
-          </p>
-        </div>
-        <div className="mx-auto grid max-w-5xl grid-cols-2 gap-4 sm:grid-cols-5">
-          {models.map((model) => (
-            <div
-              className="rounded-lg border bg-card p-4 text-center transition-colors hover:border-primary/50"
-              key={model.name}
-            >
-              <div className="mb-1 font-bold text-xl">{model.name}</div>
-              <div className="mb-2 text-muted-foreground text-xs">
-                {model.provider}
-              </div>
-              <div className="inline-block rounded-full bg-muted px-2 py-0.5 text-xs">
-                {model.tag}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Features */}
-      <section className="container py-20">
-        <div className="mx-auto mb-12 max-w-3xl text-center">
-          <h2 className="mb-4 font-bold text-3xl">What you get</h2>
-          <p className="text-lg text-muted-foreground">
-            Only what works today.
-          </p>
-        </div>
-        <div className="mx-auto grid max-w-5xl gap-6 sm:grid-cols-2">
-          {features.map((feature) => (
-            <div className="rounded-lg border bg-card p-6" key={feature.title}>
-              <feature.icon className="mb-4 h-8 w-8 text-primary" />
-              <h3 className="mb-2 font-semibold text-lg">{feature.title}</h3>
-              <p className="text-muted-foreground text-sm">
-                {feature.description}
-              </p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Trust signals */}
-      <section className="border-t">
-        <div className="container py-12">
-          <div className="mx-auto grid max-w-3xl grid-cols-1 gap-6 text-center sm:grid-cols-3">
-            <div className="flex flex-col items-center gap-2">
-              <Shield className="h-6 w-6 text-primary" />
-              <div className="font-medium">7-day money-back guarantee</div>
-              <div className="text-muted-foreground text-sm">
-                See our{" "}
-                <Link className="underline underline-offset-4" href="/refund">
-                  refund policy
-                </Link>
-                .
-              </div>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Clock className="h-6 w-6 text-primary" />
-              <div className="font-medium">Cancel anytime</div>
-              <div className="text-muted-foreground text-sm">
-                No lock-in. Cancel from your account settings.
-              </div>
-            </div>
-            <div className="flex flex-col items-center gap-2">
-              <Zap className="h-6 w-6 text-primary" />
-              <div className="font-medium">Daily message caps</div>
-              <div className="text-muted-foreground text-sm">
-                Free 50 (500 a month), Plus 300, Pro 1,500, Max 5,000.
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Final CTA */}
-      <section className="border-t bg-primary text-primary-foreground">
-        <div className="container py-20 text-center">
-          <h2 className="mb-4 font-bold text-3xl">Ready to try it?</h2>
-          <p className="mb-8 text-lg text-primary-foreground/80">
-            Start free: 50 messages a day, up to 500 a month.
-          </p>
-          <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
-            <Button
-              asChild
-              className="h-12 px-8 text-base"
-              size="lg"
-              variant="secondary"
-            >
-              <Link href="/register">
-                Get started free
-                <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button
-              asChild
-              className="h-12 border-primary-foreground/40 bg-transparent px-8 text-base text-primary-foreground hover:bg-primary-foreground/10 dark:bg-transparent"
-              size="lg"
-              variant="outline"
-            >
-              <Link href="/pricing">See plans</Link>
-            </Button>
-          </div>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

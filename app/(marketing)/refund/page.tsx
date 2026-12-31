@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 
 export default function RefundPage() {
   return (
-    <div className="container py-12 md:py-24">
+    <div className="container py-28 md:py-32">
       <div className="mx-auto max-w-3xl space-y-8">
         <div>
           <h1 className="font-bold text-3xl md:text-4xl">Refund Policy</h1>
