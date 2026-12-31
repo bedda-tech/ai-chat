@@ -7,14 +7,13 @@ import { PwaRegistration } from "@/components/pwa-registration";
 import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
-import { SessionProvider } from "next-auth/react";
 import { PostHogProvider } from "@/components/posthog-provider";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://bedda.ai"),
-  title: "bedda.ai — One assistant, the major AI models",
+  metadataBase: new URL("https://www.bedda.ai"),
+  title: "bedda.ai",
   description:
-    "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Free plan, paid plans from $12 a month with daily message caps.",
+    "bedda chat answers, reads your files, and makes the document or the picture you needed. Free, in your browser.",
   icons: {
     icon: [
       {
@@ -40,7 +39,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  maximumScale: 1, // Disable auto-zoom on mobile Safari
+  viewportFit: "cover" as const,
 };
 
 const notoSans = Noto_Sans({
@@ -56,7 +55,7 @@ const notoSansMono = Noto_Sans_Mono({
 });
 
 const LIGHT_THEME_COLOR = "hsl(200 35% 92%)";
-const DARK_THEME_COLOR = "hsl(200 28% 14%)";
+const DARK_THEME_COLOR = "#07131b";
 const THEME_COLOR_SCRIPT = `\
 (function() {
   var html = document.documentElement;
@@ -110,35 +109,17 @@ export default function RootLayout({
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: "bedda.ai",
+              name: "bedda chat",
               applicationCategory: "UtilitiesApplication",
               operatingSystem: "Web",
-              url: "https://bedda.ai",
+              url: "https://chat.bedda.ai",
               description:
-                "Write, code and research with Claude, GPT, Gemini, DeepSeek and GLM in one chat. Free plan, paid plans from $12 a month with daily message caps.",
+                "bedda chat answers, reads your files, and makes the document or the picture you needed. Free, in your browser.",
               offers: [
                 {
                   "@type": "Offer",
                   name: "Free",
                   price: "0",
-                  priceCurrency: "USD",
-                },
-                {
-                  "@type": "Offer",
-                  name: "Plus",
-                  price: "12",
-                  priceCurrency: "USD",
-                },
-                {
-                  "@type": "Offer",
-                  name: "Pro",
-                  price: "25",
-                  priceCurrency: "USD",
-                },
-                {
-                  "@type": "Offer",
-                  name: "Max",
-                  price: "50",
                   priceCurrency: "USD",
                 },
               ],
@@ -147,7 +128,7 @@ export default function RootLayout({
           type="application/ld+json"
         />
       </head>
-      <body className="antialiased">
+      <body className="bg-[#07131b] antialiased">
         <Script
           async
           data-website-id="78383df2-9b6e-4622-8f60-af512e108991"
@@ -182,16 +163,14 @@ export default function RootLayout({
           attribute="class"
           defaultTheme="dark"
           disableTransitionOnChange
-          enableSystem
+          forcedTheme="dark"
         >
           <Toaster position="top-center" />
           <PwaRegistration />
-          <SessionProvider>
-            <PostHogProvider>
-              {children}
-              <Analytics />
-            </PostHogProvider>
-          </SessionProvider>
+          <PostHogProvider>
+            {children}
+            <Analytics />
+          </PostHogProvider>
         </ThemeProvider>
       </body>
     </html>
