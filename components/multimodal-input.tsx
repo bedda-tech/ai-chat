@@ -31,6 +31,7 @@ import {
 } from "@/lib/ai/model-tools";
 import { chatModels } from "@/lib/ai/models";
 import { myProvider } from "@/lib/ai/providers";
+import { decideSubmit } from "@/lib/chat-send-queue";
 import type { Attachment, ChatMessage } from "@/lib/types";
 import type { AppUsage } from "@/lib/usage";
 import { cn } from "@/lib/utils";
@@ -164,7 +165,10 @@ function PureMultimodalInput({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploadQueue, setUploadQueue] = useState<string[]>([]);
 
+  const [queuedSend, setQueuedSend] = useState(false);
+
   const submitForm = useCallback(() => {
+    setQueuedSend(false);
     window.history.replaceState({}, "", `/chat/${chatId}`);
 
     sendMessage(
@@ -212,6 +216,13 @@ function PureMultimodalInput({
     agentMode,
     webSearchEnabled,
   ]);
+
+  // Send a message that was typed while an answer was still being written.
+  useEffect(() => {
+    if (queuedSend && status === "ready") {
+      submitForm();
+    }
+  }, [queuedSend, status, submitForm]);
 
   const uploadFile = useCallback(async (file: File) => {
     const formData = new FormData();
@@ -293,8 +304,13 @@ function PureMultimodalInput({
         className="rounded-xl border border-border bg-background p-3 shadow-xs transition-all duration-200 focus-within:border-border hover:border-muted-foreground/50"
         onSubmit={(event) => {
           event.preventDefault();
-          if (status !== "ready") {
-            toast.error("Please wait for the model to finish its response!");
+          if (status === "streaming" || status === "submitted") {
+            if (decideSubmit(status, input) === "queue") {
+              setQueuedSend(true);
+              toast.success(
+                "Your message is kept and will be sent when the answer finishes."
+              );
+            }
           } else {
             submitForm();
           }
