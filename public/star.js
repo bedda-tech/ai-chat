@@ -29,7 +29,7 @@ const L_S=lut(starStops,1.1),L_D=lut(diskStops,1.4);
 // state
 let u=still?.66:.0,mode='star',goal=null,t=0,spin=0,cspin=0,yaw=.34,pit=.30,vy=0,vp=0,shape=null,next=null,shW=0,flash=0,ignited=false,voice=0,view=1,asp=1;
 const HOLD={nebula:1.0,disk:.335,star:.66};let aim=0,shock=null,well=null;const camY=1.1/hypot(6.1,1.1),camX=6.1/hypot(6.1,1.1),DIST=hypot(6.1,1.1),FL=1/Math.tan(Math.atan(18/70));
-const shc=new Float32Array(3*N),INK={c:'#f16950',g:'#fbbf24',t:'#2aa98e',s:'#fff0dc'};
+const shc=new Float32Array(3*N),pA=new Float32Array(3*N),cA=new Float32Array(3*N);let bl=1;const INK={c:'#f16950',g:'#fbbf24',t:'#2aa98e',s:'#fff0dc'};
 const DRAW={
  search(g){g.lineWidth=30;g.strokeStyle=INK.c;g.beginPath();g.arc(265,150,112,0,TAU);g.stroke();g.lineWidth=40;g.lineCap='round';g.strokeStyle=INK.g;g.beginPath();g.moveTo(352,237);g.lineTo(440,325);g.stroke();g.lineWidth=9;g.strokeStyle=INK.t;g.beginPath();g.ellipse(265,150,40,92,0,0,TAU);g.moveTo(178,150);g.lineTo(352,150);g.stroke()},
  page(g){g.lineWidth=16;g.lineJoin='round';g.strokeStyle=INK.c;g.beginPath();g.moveTo(180,15);g.lineTo(355,15);g.lineTo(420,80);g.lineTo(420,345);g.lineTo(180,345);g.closePath();g.moveTo(355,15);g.lineTo(355,80);g.lineTo(420,80);g.stroke();g.fillStyle=INK.g;g.fillRect(215,95,100,22);g.fillStyle=INK.s;[150,188,226].forEach((y,i)=>g.fillRect(215,y,[170,150,170][i],13));g.fillStyle=INK.t;g.fillRect(215,270,96,38)},
@@ -42,7 +42,7 @@ function makeShape(kind){const w=600,h=360,k=document.createElement('canvas');k.
  for(let i=0;i<N;i++){const p=px[floor(rnd()*px.length)];shp[3*i]=((p%w+rnd())/w-.5)*2.5;shp[3*i+1]=(.5-(floor(p/w)+rnd())/h)*1.5;shp[3*i+2]=gau()*.05;for(let c=0;c<3;c++)shc[3*i+c]=L(d[4*p+c])*.66}}
 const CH=[28,41,37,62,100];
 function step(dt){
- t+=dt;if(next!==shape&&(shape===null||shW<.35)){shape=next;if(shape)makeShape(shape)}let sp=still?1/40:1/13;
+ t+=dt;if(next!==shape){if(shape&&next){for(let i=0;i<N;i++){const m=sm(bl*1.45-.45*rj[i]);for(let c=0;c<3;c++){pA[3*i+c]=pA[3*i+c]*(1-m)+shp[3*i+c]*m;cA[3*i+c]=cA[3*i+c]*(1-m)+shc[3*i+c]*m}}shape=next;makeShape(shape);bl=0}else if(shape===null||shW<.35){shape=next;if(shape){makeShape(shape);pA.set(shp);cA.set(shc);bl=1}}}bl=min(1,bl+dt/.9);let sp=still?1/40:1/13;
  if(mode==='cycle')u+=sp*dt*(u>.52&&u<.78?.75:1);
  else{const g=HOLD[mode];let left=g-u;if(left<-1e-4)left+=1;if(left>1e-4)u+=min(left,dt*(still?1/12:1/4.2))}
  if(u>=1){u-=1;if(mode==='nebula')u=1e-6,HOLD.nebula=1e-6;ignited=false}if(mode!=='nebula')HOLD.nebula=1;
@@ -76,8 +76,8 @@ function step(dt){
    const e=1+1.3*flash+.6*voice;r=r*(1-a2)+c0*e*a2;g=g*(1-a2)+c1*e*a2;b=b*(1-a2)+c2*e*a2}
   if(a3>0){r=r*(1-a3)+nr*a3;g=g*(1-a3)+ng*a3;b=b*(1-a3)+nb*a3}
   let S=s0[i]*(1+.3*max(1-a1,a3))*(1-s)+s0[i]*(arc[i]>=0?.8:.6+1.0*mu**1.3*(1+.4*gr))*s;if(jd)S=S*(1-jd)+s0[i]*sin(Math.PI*fr)*jd;
-  if(shW>0){const m=sm(shW*1.45-.45*rj[i]);if(m>0){const v=sin(Math.PI*m)*.35,e=sin(t*1.7+i)*.006;X=X*(1-m)+(shp[3*i]+e)*m-Y*v;Y=Y*(1-m)+(shp[3*i+1]+cos(t*1.3+i*2)*.006)*m+X*v;Z=Z*(1-m)+shp[3*i+2]*m;
-   r=r*(1-m)+shc[3*i]*m;g=g*(1-m)+shc[3*i+1]*m;b=b*(1-m)+shc[3*i+2]*m;S=S*(1-m)+s0[i]*.95*m}}
+  if(shW>0){const m=sm(shW*1.45-.45*rj[i]);if(m>0){const v=sin(Math.PI*m)*.35,e=sin(t*1.7+i)*.006;const q=bl<1?sm(bl*1.45-.45*rj[i]):1,u0=1-q,tx=pA[3*i]*u0+shp[3*i]*q,ty=pA[3*i+1]*u0+shp[3*i+1]*q,tz=pA[3*i+2]*u0+shp[3*i+2]*q;X=X*(1-m)+(tx+e)*m-Y*v;Y=Y*(1-m)+(ty+cos(t*1.3+i*2)*.006)*m+X*v;Z=Z*(1-m)+tz*m;
+   r=r*(1-m)+(cA[3*i]*u0+shc[3*i]*q)*m;g=g*(1-m)+(cA[3*i+1]*u0+shc[3*i+1]*q)*m;b=b*(1-m)+(cA[3*i+2]*u0+shc[3*i+2]*q)*m;S=S*(1-m)+s0[i]*.95*m}}
   // touch: forces, with inertia, and a spring that brings every particle home
   const o=3*i;let ox=off[o],oy=off[o+1],oz=off[o+2],vx=vel[o],vY=vel[o+1],vz=vel[o+2];
   if(well){const dx=well.x-X-ox,dy=well.y-Y-oy,dz2=.35-Z-oz,d2=dx*dx+dy*dy+dz2*dz2+.05,f=3.2*dt/(d2*sqrt(d2)+.12);vx+=dx*f-dy*f*.5;vY+=dy*f+dx*f*.5;vz+=dz2*f}
