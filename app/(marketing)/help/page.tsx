@@ -21,39 +21,39 @@ function English() {
       <LegalSection title="Signing in">
         <ul>
           <li>
-            You can sign in with email and password, with Google, or with Apple.
-            The same account works on the web, iPhone and Android.
+            You can sign in with email and password, or with Google on the web
+            and on Android. The same account works everywhere.
           </li>
           <li>
             Forgot your password? On the sign-in screen, tap{" "}
-            <strong>Forgot password</strong> and we email you a reset link. If
-            it does not arrive within a few minutes, check your spam folder.
+            <strong>Forgot password?</strong> and we email you a 6-digit code. It
+            works for 10 minutes. If it does not arrive, check your spam folder.
           </li>
           <li>
-            If you signed up with Google or Apple, sign in the same way again.
-            Using a different method can create a second account.
+            If you signed up with Google, sign in the same way again. A
+            different email address makes a second account.
           </li>
         </ul>
       </LegalSection>
       <LegalSection title="Plans and billing">
         <ul>
           <li>
-            You can use bedda.ai for free, within a monthly allowance. Paid
-            plans give you a larger allowance and more models. Current plans and
-            prices: <Link href="/pricing">bedda.ai/pricing</Link>.
+            bedda chat is free today, within a monthly allowance. Paid plans,
+            with a larger allowance and a choice of models, are not on sale yet.
+            What they will cost: <Link href="/pricing">bedda.ai/pricing</Link>.
           </li>
           <li>
-            In the app, <strong>Settings → Plan</strong> shows your plan and how
-            much of this month&apos;s allowance is left.
+            <strong>Settings → Plan and usage</strong> shows your plan and how
+            much of your allowance is left.
           </li>
           <li>
-            Plans are bought and managed on the web at bedda.ai. That is also
-            where you cancel. Cancelling takes effect at the end of the period
+            When paid plans open, you will buy, change and cancel them on the
+            web, in Settings. Cancelling takes effect at the end of the period
             you have already paid for.
           </li>
           <li>
             A charge you do not recognise, or a refund request: write to{" "}
-            {mail("support@bedda.ai")} from your account&apos;s email address.
+            {mail("info@bedda.tech")} from your account&apos;s email address.
           </li>
         </ul>
       </LegalSection>
@@ -66,7 +66,7 @@ function English() {
               confirm.
             </li>
             <li>
-              This deletes your account, conversations, projects and uploaded
+              This deletes your account, conversations, creations and uploaded
               files. It cannot be undone. Copies in our backups are erased
               within <strong>35</strong> days. We keep billing records only as
               long as tax law requires.
@@ -76,7 +76,7 @@ function English() {
               you are not charged again.
             </li>
             <li>
-              Can&apos;t sign in? Email {mail("privacy@bedda.ai")} from your
+              Can&apos;t sign in? Email {mail("info@bedda.tech")} from your
               account&apos;s email address with the subject &quot;Delete my
               account&quot;. We confirm by email and delete it within 30 days.
             </li>
@@ -103,12 +103,11 @@ function English() {
       <LegalSection title="Contact">
         <ul>
           <li>
-            {mail("support@bedda.ai")}. We reply within two working days.
+            {mail("info@bedda.tech")}. We reply within two working days.
           </li>
           <li>
             To report a bug, tell us what you were doing, what you expected and
-            what happened, and on which device (web, iPhone, Android) and app
-            version (Settings → About).
+            what happened, and on which device (web, iPhone, Android).
           </li>
         </ul>
       </LegalSection>
@@ -122,40 +121,41 @@ function Italian() {
       <LegalSection title="Accesso">
         <ul>
           <li>
-            Puoi accedere con email e password, con Google o con Apple. Lo
-            stesso account funziona sul web, su iPhone e su Android.
+            Puoi accedere con email e password, oppure con Google sul web e su
+            Android. Lo stesso account funziona ovunque.
           </li>
           <li>
             Password dimenticata? Nella schermata di accesso tocca{" "}
-            <strong>Password dimenticata</strong> e ti mandiamo un link via
-            email per reimpostarla. Se non arriva entro qualche minuto,
-            controlla lo spam.
+            <strong>Password dimenticata?</strong> e ti mandiamo via email un
+            codice di 6 cifre, valido 10 minuti. Se non arriva, controlla lo
+            spam.
           </li>
           <li>
-            Se ti sei registrato con Google o Apple, accedi di nuovo nello
-            stesso modo. Con un altro metodo potresti creare un secondo account.
+            Se ti sei registrato con Google, accedi di nuovo nello stesso modo.
+            Con un altro indirizzo email creeresti un secondo account.
           </li>
         </ul>
       </LegalSection>
       <LegalSection title="Piani e pagamenti">
         <ul>
           <li>
-            Puoi usare bedda.ai gratis, entro una quota mensile. I piani a
-            pagamento danno una quota più alta e più modelli. Piani e prezzi:{" "}
+            Oggi bedda chat è gratis, entro una quota mensile. I piani a
+            pagamento, con una quota più alta e la scelta del modello, non sono
+            ancora in vendita. Quanto costeranno:{" "}
             <Link href="/pricing">bedda.ai/pricing</Link>.
           </li>
           <li>
-            Nell&apos;app, <strong>Impostazioni → Piano</strong> mostra il tuo
-            piano e quanta quota ti resta questo mese.
+            <strong>Impostazioni → Piano e utilizzo</strong> mostra il tuo piano
+            e quanta quota ti resta.
           </li>
           <li>
-            I piani si acquistano e si gestiscono sul web, su bedda.ai, ed è lì
-            che si disdicono. La disdetta vale dalla fine del periodo già
-            pagato.
+            Quando i piani a pagamento apriranno, potrai acquistarli, cambiarli e
+            disdirli sul web, nelle Impostazioni. La disdetta vale dalla fine
+            del periodo già pagato.
           </li>
           <li>
             Per un addebito che non riconosci o per un rimborso scrivi a{" "}
-            {mail("support@bedda.ai")} dall&apos;indirizzo del tuo account.
+            {mail("info@bedda.tech")} dall&apos;indirizzo del tuo account.
           </li>
         </ul>
       </LegalSection>
@@ -168,7 +168,7 @@ function Italian() {
               conferma.
             </li>
             <li>
-              Vengono eliminati account, conversazioni, progetti e file
+              Vengono eliminati account, conversazioni, creazioni e file
               caricati, in modo definitivo. Le copie nei backup vengono
               cancellate entro <strong>35</strong> giorni. Conserviamo i dati di
               fatturazione solo per il tempo richiesto dalla legge fiscale.
@@ -178,7 +178,7 @@ function Italian() {
               non ti verrà addebitato altro.
             </li>
             <li>
-              Non riesci ad accedere? Scrivi a {mail("privacy@bedda.ai")}{" "}
+              Non riesci ad accedere? Scrivi a {mail("info@bedda.tech")}{" "}
               dall&apos;indirizzo del tuo account, oggetto &quot;Elimina il mio
               account&quot;. Ti confermiamo via email ed eliminiamo l&apos;account
               entro 30 giorni.
@@ -207,12 +207,12 @@ function Italian() {
       <LegalSection title="Contatti">
         <ul>
           <li>
-            {mail("support@bedda.ai")}: rispondiamo entro due giorni lavorativi.
+            {mail("info@bedda.tech")}: rispondiamo entro due giorni lavorativi.
           </li>
           <li>
             Per segnalare un problema, scrivi cosa stavi facendo, cosa ti
-            aspettavi, cosa è successo, il dispositivo (web, iPhone, Android) e
-            la versione dell&apos;app (Impostazioni → Info).
+            aspettavi, cosa è successo e su quale dispositivo (web, iPhone,
+            Android).
           </li>
         </ul>
       </LegalSection>
