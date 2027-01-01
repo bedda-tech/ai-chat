@@ -1,11 +1,11 @@
 import { and, desc, eq, gte, lte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { NextResponse } from "next/server";
-import postgres from "postgres";
 import { auth } from "@/app/(auth)/auth";
+import { sharedClient } from "@/lib/db/client";
 import { auditLog } from "@/lib/db/schema";
 
-const client = postgres(process.env.POSTGRES_URL!);
+const client = sharedClient;
 const db = drizzle(client);
 
 function isAdmin(email: string | null | undefined): boolean {

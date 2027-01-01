@@ -2,12 +2,12 @@ import { sql } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import postgres from "postgres";
 import { auth } from "@/app/(auth)/auth";
 import { getCacheAnalytics } from "@/lib/ai/cache-analytics";
 import { getModelMetrics, resetMetrics } from "@/lib/ai/middleware";
+import { sharedClient } from "@/lib/db/client";
 
-const client = postgres(process.env.POSTGRES_URL!);
+const client = sharedClient;
 const db = drizzle(client);
 
 type FeatureRow = {

@@ -1,3 +1,4 @@
+import { sharedClient } from "@/lib/db/client";
 import "server-only";
 
 import {
@@ -16,7 +17,6 @@ import {
   sql,
 } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
 import type { ArtifactKind } from "@/components/artifact";
 import type { VisibilityType } from "@/components/visibility-selector";
 import { ChatSDKError } from "../errors";
@@ -74,7 +74,7 @@ import { generateHashedPassword } from "./utils";
 // use the Drizzle adapter for Auth.js / NextAuth
 // https://authjs.dev/reference/adapter/drizzle
 
-const client = postgres(process.env.POSTGRES_URL!);
+const client = sharedClient;
 const db = drizzle(client);
 
 /** Fetch all user records matching the given email address. */

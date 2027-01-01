@@ -3,7 +3,6 @@ import { drizzle } from "drizzle-orm/postgres-js";
 import { CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import postgres from "postgres";
 import { auth } from "@/app/(auth)/auth";
 import { Button } from "@/components/ui/button";
 import {
@@ -14,12 +13,13 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { sharedClient } from "@/lib/db/client";
 import { userTier } from "@/lib/db/schema";
 import { getSubscriptionTier, stripe } from "@/lib/stripe";
 import { type DbTier, TIER_DISPLAY_NAMES } from "@/lib/stripe/config";
 
 const connectionString = process.env.POSTGRES_URL!;
-const client = postgres(connectionString);
+const client = sharedClient;
 const db = drizzle(client);
 
 export default async function SubscriptionSuccessPage({

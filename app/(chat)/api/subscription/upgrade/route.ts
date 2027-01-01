@@ -1,8 +1,8 @@
 import { eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
 import { NextResponse } from "next/server";
-import postgres from "postgres";
 import { auth } from "@/app/(auth)/auth";
+import { sharedClient } from "@/lib/db/client";
 import { userTier } from "@/lib/db/schema";
 import { getSubscriptionTier, stripe, updateSubscription } from "@/lib/stripe";
 import { checkoutDenialResponse } from "@/lib/stripe/checkout-guard";
@@ -13,7 +13,7 @@ import {
 } from "@/lib/stripe/config";
 
 const connectionString = process.env.POSTGRES_URL!;
-const client = postgres(connectionString);
+const client = sharedClient;
 const db = drizzle(client);
 
 const VALID_PLANS: PlanName[] = ["plus", "pro", "max"];

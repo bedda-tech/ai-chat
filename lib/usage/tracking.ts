@@ -1,7 +1,7 @@
 import { and, eq, gte } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/postgres-js";
-import postgres from "postgres";
 import modelsData from "@/lib/ai/models-data.json" with { type: "json" };
+import { sharedClient } from "@/lib/db/client";
 import { rateLimit, usageEvent, userTier, userUsage } from "@/lib/db/schema";
 
 type ModelPricing = {
@@ -24,7 +24,7 @@ const modelPricingMap = new Map<string, ModelPricing>(
 );
 
 const connectionString = process.env.POSTGRES_URL!;
-const client = postgres(connectionString);
+const client = sharedClient;
 const db = drizzle(client);
 
 export type UserTierType = "free" | "pro" | "premium" | "enterprise";
