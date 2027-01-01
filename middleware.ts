@@ -11,6 +11,7 @@ const PAGES = new Set([
   "/refund",
   "/acceptable-use",
   "/contact",
+  "/help",
   "/unsubscribed",
 ]);
 
