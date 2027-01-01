@@ -26,9 +26,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://www.bedda.ai" },
 };
 
-// Add { shape: "search", title: "It looks things up.", text: "Ask about something that happened this morning. It searches the web
-// before it answers." } as the first one when web search works for a new visitor (task #24507).
 const sections = [
+  {
+    shape: "search",
+    title: "It looks things up.",
+    text: "Ask about something that happened this morning. It searches the web before it answers.",
+  },
   {
     shape: "page",
     title: "It writes the document.",
